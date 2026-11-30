@@ -1,0 +1,37 @@
+{
+  "name": "@rayfalling/dsh-wd-snapshot",
+  "version": "0.1.0",
+  "description": "Record a working-directory file snapshot at every turn/end, and inject a context message on the next turn when files were changed outside the AI's view, so the model re-reads before overwriting.",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "cordis.patch.yml",
+    "docs"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "smoke": "node scripts/smoke-load.mjs",
+    "test": "node --test"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "cordis",
+    "snapshot",
+    "workspace"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

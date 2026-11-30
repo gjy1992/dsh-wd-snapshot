@@ -1,0 +1,24 @@
+# dsh-wd-snapshot — composition bundle patch
+#
+# Inserts the plugin row into the root composition. Every option below is the
+# plugin's default written out explicitly, so a user can change one without
+# reading the source. Passing the same keys again in a profile patch overrides
+# these values.
+- insert:
+    - id: wd-snapshot
+      name: '@rayfalling/dsh-wd-snapshot'
+      config:
+        enabled: true
+        # Directory names never entered while scanning (matched on basename).
+        ignoreDirs: ['.git', 'node_modules', 'dist', 'build', '.venv', 'venv', '__pycache__', '.next', '.cache', '.dsh']
+        # Path entries recorded per snapshot. Above this the snapshot is
+        # truncated and marked incomplete.
+        maxFiles: 20000
+        # Entries listed per group (modified / added / deleted) in the
+        # injected message; the rest becomes an "and N more" counter.
+        maxPerGroup: 20
+        # Where per-session baselines live. Relative paths resolve under the
+        # dsh home directory.
+        storageDir: 'storages/wd-snapshot'
+        # Set false to keep the plugin loaded but inert.
+        injectContext: true
