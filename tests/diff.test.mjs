@@ -93,4 +93,3 @@ test('25 个变更路径：恰好列 20 条，且渲染正文含「等 5 个」�
   assert.match(body, /等 5 个/);
   assert.equal(body.split('\n').filter(line => line.startsWith('- doc')).length, 20, '正文只列 20 条路径');
 });
-// 基线标记：2026-11-30 触发客观检查重采（无逻辑变更）

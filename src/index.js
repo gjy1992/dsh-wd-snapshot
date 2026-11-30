@@ -58,5 +58,3 @@ export function apply(ctx, config) {
   Object.defineProperty(ctx, '__wdSnapshot', { value: handle, configurable: true, enumerable: false });
   return handle;
 }
-
-// 基线标记：2026-11-30 触发客观检查重采（无逻辑变更）

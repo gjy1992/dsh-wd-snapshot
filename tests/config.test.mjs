@@ -55,4 +55,3 @@ test('配置归一化：非法值回落到默认值', () => {
   assert.equal(config.enabled, true);
   assert.equal(resolveConfig({ enabled: false }).enabled, false);
 });
-// 基线标记：2026-11-30 触发客观检查重采（无逻辑变更）

@@ -60,4 +60,3 @@ test('插件只导出 name / inject / apply / CONFIG_DEFAULTS，不注册工具'
   assert.equal(typeof module.apply, 'function');
   assert.equal(module.name, 'dsh-wd-snapshot');
 });
-// 基线标记：2026-11-30 触发客观检查重采（无逻辑变更）

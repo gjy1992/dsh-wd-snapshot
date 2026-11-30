@@ -62,4 +62,3 @@ test('会话 id 里的路径字符被中和', () => {
   assert.equal(safeSessionFileName('../../etc/passwd'), '.._.._etc_passwd.json');
   assert.equal(safeSessionFileName('a/b c:d'), 'a_b_c_d.json');
 });
-// 基线标记：2026-11-30 触发客观检查重采（无逻辑变更）

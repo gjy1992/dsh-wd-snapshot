@@ -1,0 +1,5590 @@
+{
+  "schemaVersion": 4,
+  "root": "F:\\gitProject\\dsh-plugins\\dsh-wd-snapshot",
+  "generatedAt": 1796047429382,
+  "files": [
+    {
+      "path": "scripts/smoke-load.mjs",
+      "lang": "javascript",
+      "mtimeMs": 1796045051749.1667,
+      "symbols": [
+        {
+          "name": "registrations",
+          "kind": "variable",
+          "line": 12,
+          "endLine": 12,
+          "exported": false,
+          "signature": "registrations",
+          "file": "scripts/smoke-load.mjs",
+          "id": "sym:v1:scripts%2Fsmoke-load.mjs#owner:registrations@1",
+          "scope": [],
+          "ordinal": 1
+        },
+        {
+          "name": "ctx",
+          "kind": "variable",
+          "line": 13,
+          "endLine": 27,
+          "exported": false,
+          "signature": "ctx",
+          "file": "scripts/smoke-load.mjs",
+          "id": "sym:v1:scripts%2Fsmoke-load.mjs#owner:ctx@1",
+          "scope": [],
+          "ordinal": 1
+        },
+        {
+          "name": "on",
+          "kind": "method",
+          "line": 14,
+          "endLine": 17,
+          "exported": false,
+          "signature": "on(event, handler)",
+          "file": "scripts/smoke-load.mjs",
+          "id": "sym:v1:scripts%2Fsmoke-load.mjs#owner:ctx@1/method:on@1",
+          "scope": [
+            {
+              "kind": "owner",
+              "name": "ctx",
+              "ordinal": 1
+            }
+          ],
+          "ordinal": 1
+        },
+        {
+          "name": "effect",
+          "kind": "method",
+          "line": 18,
+          "endLine": 22,
+          "exported": false,
+          "signature": "effect(fn, label)",
+          "file": "scripts/smoke-load.mjs",
+          "id": "sym:v1:scripts%2Fsmoke-load.mjs#owner:ctx@1/method:effect@1",
+          "scope": [
+            {
+              "kind": "owner",
+              "name": "ctx",
+              "ordinal": 1
+            }
+          ],
+          "ordinal": 1
+        },
+        {
+          "name": "get",
+          "kind": "method",
+          "line": 23,
+          "endLine": 26,
+          "exported": false,
+          "signature": "get(service)",
+          "file": "scripts/smoke-load.mjs",
+          "id": "sym:v1:scripts%2Fsmoke-load.mjs#owner:ctx@1/method:get@1",
+          "scope": [
+            {
+              "kind": "owner",
+              "name": "ctx",
+              "ordinal": 1
+            }
+          ],
+          "ordinal": 1
+        },
+        {
+          "name": "state",
+          "kind": "variable",
+          "line": 30,
+          "endLine": 30,
+          "exported": false,
+          "signature": "state",
+          "file": "scripts/smoke-load.mjs",
+          "id": "sym:v1:scripts%2Fsmoke-load.mjs#owner:state@1",
+          "scope": [],
+          "ordinal": 1
+        }
+      ],
+      "imports": [
+        "../src/index.js"
+      ],
+      "importDetails": [
+        {
+          "specifier": "../src/index.js",
+          "line": 10,
+          "kind": "import",
+          "bindings": [
+            {
+              "imported": "apply",
+              "local": "apply",
+              "kind": "named"
+            },
+            {
+              "imported": "name",
+              "local": "name",
+              "kind": "named"
+            },
+            {
+              "imported": "inject",
+              "local": "inject",
+              "kind": "named"
+            },
+            {
+              "imported": "CONFIG_DEFAULTS",
+              "local": "CONFIG_DEFAULTS",
+              "kind": "named"
+            }
+          ]
+        }
+      ],
+      "calls": [
+        {
+          "name": "push",
+          "line": 15,
+          "from": "on",
+          "fromId": "sym:v1:scripts%2Fsmoke-load.mjs#owner:ctx@1/method:on@1",
+          "qualifier": "registrations"
+        },
+        {
+          "name": "push",
+          "line": 19,
+          "from": "effect",
+          "fromId": "sym:v1:scripts%2Fsmoke-load.mjs#owner:ctx@1/method:effect@1",
+          "qualifier": "registrations"
+        },
+        {
+          "name": "fn",
+          "line": 20,
+          "from": "effect",
+          "fromId": "sym:v1:scripts%2Fsmoke-load.mjs#owner:ctx@1/method:effect@1",
+          "qualifier": null
+        },
+        {
+          "name": "push",
+          "line": 24,
+          "from": "get",
+          "fromId": "sym:v1:scripts%2Fsmoke-load.mjs#owner:ctx@1/method:get@1",
+          "qualifier": "registrations"
+        },
+        {
+          "name": "apply",
+          "line": 29,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "Error",
+          "line": 31,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "Error",
+          "line": 32,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "Error",
+          "line": 33,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "log",
+          "line": 35,
+          "from": "",
+          "fromId": null,
+          "qualifier": "console"
+        },
+        {
+          "name": "log",
+          "line": 36,
+          "from": "",
+          "fromId": null,
+          "qualifier": "console"
+        },
+        {
+          "name": "log",
+          "line": 37,
+          "from": "",
+          "fromId": null,
+          "qualifier": "console"
+        },
+        {
+          "name": "stringify",
+          "line": 37,
+          "from": "",
+          "fromId": null,
+          "qualifier": "JSON"
+        },
+        {
+          "name": "log",
+          "line": 38,
+          "from": "",
+          "fromId": null,
+          "qualifier": "console"
+        },
+        {
+          "name": "map",
+          "line": 38,
+          "from": "",
+          "fromId": null,
+          "qualifier": "registrations"
+        },
+        {
+          "name": "stringify",
+          "line": 38,
+          "from": "",
+          "fromId": null,
+          "qualifier": "JSON"
+        }
+      ],
+      "diagnostic": {
+        "status": "parsed",
+        "errorCount": 0,
+        "missingCount": 0,
+        "issues": []
+      }
+    },
+    {
+      "path": "src/config.js",
+      "lang": "javascript",
+      "mtimeMs": 1796046513061.636,
+      "symbols": [
+        {
+          "name": "DEFAULT_IGNORE_DIRS",
+          "kind": "variable",
+          "line": 9,
+          "endLine": 20,
+          "exported": true,
+          "signature": "DEFAULT_IGNORE_DIRS",
+          "file": "src/config.js",
+          "id": "sym:v1:src%2Fconfig.js#owner:DEFAULT_IGNORE_DIRS@1",
+          "scope": [],
+          "ordinal": 1
+        },
+        {
+          "name": "CONFIG_DEFAULTS",
+          "kind": "variable",
+          "line": 22,
+          "endLine": 35,
+          "exported": true,
+          "signature": "CONFIG_DEFAULTS",
+          "file": "src/config.js",
+          "id": "sym:v1:src%2Fconfig.js#owner:CONFIG_DEFAULTS@1",
+          "scope": [],
+          "ordinal": 1
+        },
+        {
+          "name": "positiveInt",
+          "kind": "function",
+          "line": 37,
+          "endLine": 40,
+          "exported": false,
+          "signature": "positiveInt(value, fallback)",
+          "file": "src/config.js",
+          "id": "sym:v1:src%2Fconfig.js#function:positiveInt@1",
+          "scope": [],
+          "ordinal": 1
+        },
+        {
+          "name": "resolveConfig",
+          "kind": "function",
+          "line": 47,
+          "endLine": 62,
+          "exported": true,
+          "signature": "resolveConfig(config)",
+          "file": "src/config.js",
+          "id": "sym:v1:src%2Fconfig.js#function:resolveConfig@1",
+          "scope": [],
+          "ordinal": 1
+        }
+      ],
+      "imports": [],
+      "importDetails": [],
+      "calls": [
+        {
+          "name": "freeze",
+          "line": 9,
+          "from": "",
+          "fromId": null,
+          "qualifier": "Object"
+        },
+        {
+          "name": "freeze",
+          "line": 22,
+          "from": "",
+          "fromId": null,
+          "qualifier": "Object"
+        },
+        {
+          "name": "Number",
+          "line": 38,
+          "from": "positiveInt",
+          "fromId": "sym:v1:src%2Fconfig.js#function:positiveInt@1",
+          "qualifier": null
+        },
+        {
+          "name": "floor",
+          "line": 39,
+          "from": "positiveInt",
+          "fromId": "sym:v1:src%2Fconfig.js#function:positiveInt@1",
+          "qualifier": "Math"
+        },
+        {
+          "name": "isFinite",
+          "line": 39,
+          "from": "positiveInt",
+          "fromId": "sym:v1:src%2Fconfig.js#function:positiveInt@1",
+          "qualifier": "Number"
+        },
+        {
+          "name": "isArray",
+          "line": 49,
+          "from": "resolveConfig",
+          "fromId": "sym:v1:src%2Fconfig.js#function:resolveConfig@1",
+          "qualifier": "Array"
+        },
+        {
+          "name": "filter",
+          "line": 50,
+          "from": "resolveConfig",
+          "fromId": "sym:v1:src%2Fconfig.js#function:resolveConfig@1",
+          "qualifier": "raw.ignoreDirs.map(entry => String(entry))"
+        },
+        {
+          "name": "map",
+          "line": 50,
+          "from": "resolveConfig",
+          "fromId": "sym:v1:src%2Fconfig.js#function:resolveConfig@1",
+          "qualifier": "raw.ignoreDirs"
+        },
+        {
+          "name": "String",
+          "line": 50,
+          "from": "",
+          "fromId": "sym:v1:src%2Fconfig.js#function:resolveConfig@1",
+          "qualifier": null
+        },
+        {
+          "name": "positiveInt",
+          "line": 55,
+          "from": "resolveConfig",
+          "fromId": "sym:v1:src%2Fconfig.js#function:resolveConfig@1",
+          "qualifier": null
+        },
+        {
+          "name": "positiveInt",
+          "line": 56,
+          "from": "resolveConfig",
+          "fromId": "sym:v1:src%2Fconfig.js#function:resolveConfig@1",
+          "qualifier": null
+        },
+        {
+          "name": "trim",
+          "line": 57,
+          "from": "resolveConfig",
+          "fromId": "sym:v1:src%2Fconfig.js#function:resolveConfig@1",
+          "qualifier": "raw.storageDir"
+        },
+        {
+          "name": "trim",
+          "line": 58,
+          "from": "resolveConfig",
+          "fromId": "sym:v1:src%2Fconfig.js#function:resolveConfig@1",
+          "qualifier": "raw.storageDir"
+        }
+      ],
+      "diagnostic": {
+        "status": "parsed",
+        "errorCount": 0,
+        "missingCount": 0,
+        "issues": []
+      }
+    },
+    {
+      "path": "src/diff.js",
+      "lang": "javascript",
+      "mtimeMs": 1796046513061.7705,
+      "symbols": [
+        {
+          "name": "EMPTY",
+          "kind": "variable",
+          "line": 15,
+          "endLine": 15,
+          "exported": false,
+          "signature": "EMPTY",
+          "file": "src/diff.js",
+          "id": "sym:v1:src%2Fdiff.js#owner:EMPTY@1",
+          "scope": [],
+          "ordinal": 1
+        },
+        {
+          "name": "group",
+          "kind": "function",
+          "line": 17,
+          "endLine": 21,
+          "exported": false,
+          "signature": "group(paths, maxPerGroup)",
+          "file": "src/diff.js",
+          "id": "sym:v1:src%2Fdiff.js#function:group@1",
+          "scope": [],
+          "ordinal": 1
+        },
+        {
+          "name": "diffSnapshots",
+          "kind": "function",
+          "line": 29,
+          "endLine": 65,
+          "exported": true,
+          "signature": "diffSnapshots(prev, next, { maxPerGroup = 20 } = {})",
+          "file": "src/diff.js",
+          "id": "sym:v1:src%2Fdiff.js#function:diffSnapshots@1",
+          "scope": [],
+          "ordinal": 1
+        }
+      ],
+      "imports": [],
+      "importDetails": [],
+      "calls": [
+        {
+          "name": "freeze",
+          "line": 15,
+          "from": "",
+          "fromId": null,
+          "qualifier": "Object"
+        },
+        {
+          "name": "sort",
+          "line": 18,
+          "from": "group",
+          "fromId": "sym:v1:src%2Fdiff.js#function:group@1",
+          "qualifier": "[...paths]"
+        },
+        {
+          "name": "slice",
+          "line": 19,
+          "from": "group",
+          "fromId": "sym:v1:src%2Fdiff.js#function:group@1",
+          "qualifier": "sorted"
+        },
+        {
+          "name": "max",
+          "line": 20,
+          "from": "group",
+          "fromId": "sym:v1:src%2Fdiff.js#function:group@1",
+          "qualifier": "Math"
+        },
+        {
+          "name": "entries",
+          "line": 35,
+          "from": "diffSnapshots",
+          "fromId": "sym:v1:src%2Fdiff.js#function:diffSnapshots@1",
+          "qualifier": "Object"
+        },
+        {
+          "name": "push",
+          "line": 38,
+          "from": "diffSnapshots",
+          "fromId": "sym:v1:src%2Fdiff.js#function:diffSnapshots@1",
+          "qualifier": "modified"
+        },
+        {
+          "name": "push",
+          "line": 43,
+          "from": "diffSnapshots",
+          "fromId": "sym:v1:src%2Fdiff.js#function:diffSnapshots@1",
+          "qualifier": "suppressed"
+        },
+        {
+          "name": "keys",
+          "line": 45,
+          "from": "diffSnapshots",
+          "fromId": "sym:v1:src%2Fdiff.js#function:diffSnapshots@1",
+          "qualifier": "Object"
+        },
+        {
+          "name": "push",
+          "line": 45,
+          "from": "diffSnapshots",
+          "fromId": "sym:v1:src%2Fdiff.js#function:diffSnapshots@1",
+          "qualifier": "added"
+        },
+        {
+          "name": "push",
+          "line": 50,
+          "from": "diffSnapshots",
+          "fromId": "sym:v1:src%2Fdiff.js#function:diffSnapshots@1",
+          "qualifier": "suppressed"
+        },
+        {
+          "name": "keys",
+          "line": 52,
+          "from": "diffSnapshots",
+          "fromId": "sym:v1:src%2Fdiff.js#function:diffSnapshots@1",
+          "qualifier": "Object"
+        },
+        {
+          "name": "push",
+          "line": 52,
+          "from": "diffSnapshots",
+          "fromId": "sym:v1:src%2Fdiff.js#function:diffSnapshots@1",
+          "qualifier": "deleted"
+        },
+        {
+          "name": "group",
+          "line": 56,
+          "from": "diffSnapshots",
+          "fromId": "sym:v1:src%2Fdiff.js#function:diffSnapshots@1",
+          "qualifier": null
+        },
+        {
+          "name": "group",
+          "line": 57,
+          "from": "diffSnapshots",
+          "fromId": "sym:v1:src%2Fdiff.js#function:diffSnapshots@1",
+          "qualifier": null
+        },
+        {
+          "name": "group",
+          "line": 58,
+          "from": "diffSnapshots",
+          "fromId": "sym:v1:src%2Fdiff.js#function:diffSnapshots@1",
+          "qualifier": null
+        }
+      ],
+      "diagnostic": {
+        "status": "parsed",
+        "errorCount": 0,
+        "missingCount": 0,
+        "issues": []
+      }
+    },
+    {
+      "path": "src/hooks.js",
+      "lang": "javascript",
+      "mtimeMs": 1796046513061.8547,
+      "symbols": [
+        {
+          "name": "createSnapshotHooks",
+          "kind": "function",
+          "line": 27,
+          "endLine": 86,
+          "exported": true,
+          "signature": "createSnapshotHooks({ ctx, config, fs, homeDir, now = Date.now, scan = scanTr...",
+          "file": "src/hooks.js",
+          "id": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1",
+          "scope": [],
+          "ordinal": 1
+        },
+        {
+          "name": "agentFor",
+          "kind": "function",
+          "line": 36,
+          "endLine": 40,
+          "exported": false,
+          "signature": "agentFor(sessionId)",
+          "file": "src/hooks.js",
+          "id": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/function:agentFor@1",
+          "scope": [
+            {
+              "kind": "function",
+              "name": "createSnapshotHooks",
+              "ordinal": 1
+            }
+          ],
+          "ordinal": 1
+        },
+        {
+          "name": "capture",
+          "kind": "function",
+          "line": 42,
+          "endLine": 45,
+          "exported": false,
+          "signature": "capture(session)",
+          "file": "src/hooks.js",
+          "id": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/function:capture@1",
+          "scope": [
+            {
+              "kind": "function",
+              "name": "createSnapshotHooks",
+              "ordinal": 1
+            }
+          ],
+          "ordinal": 1
+        },
+        {
+          "name": "compareAndInject",
+          "kind": "function",
+          "line": 47,
+          "endLine": 66,
+          "exported": false,
+          "signature": "compareAndInject(session)",
+          "file": "src/hooks.js",
+          "id": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/function:compareAndInject@1",
+          "scope": [
+            {
+              "kind": "function",
+              "name": "createSnapshotHooks",
+              "ordinal": 1
+            }
+          ],
+          "ordinal": 1
+        },
+        {
+          "name": "enqueue",
+          "kind": "function",
+          "line": 68,
+          "endLine": 73,
+          "exported": false,
+          "signature": "enqueue(task)",
+          "file": "src/hooks.js",
+          "id": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/function:enqueue@1",
+          "scope": [
+            {
+              "kind": "function",
+              "name": "createSnapshotHooks",
+              "ordinal": 1
+            }
+          ],
+          "ordinal": 1
+        },
+        {
+          "name": "handleSessionEvent",
+          "kind": "method",
+          "line": 80,
+          "endLine": 84,
+          "exported": false,
+          "signature": "handleSessionEvent(session, event)",
+          "file": "src/hooks.js",
+          "id": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/method:handleSessionEvent@1",
+          "scope": [
+            {
+              "kind": "function",
+              "name": "createSnapshotHooks",
+              "ordinal": 1
+            }
+          ],
+          "ordinal": 1
+        }
+      ],
+      "imports": [
+        "node:crypto",
+        "./scan.js",
+        "./state.js",
+        "./diff.js",
+        "./render.js"
+      ],
+      "importDetails": [
+        {
+          "specifier": "node:crypto",
+          "line": 11,
+          "kind": "import",
+          "bindings": [
+            {
+              "imported": "randomUUID",
+              "local": "randomUUID",
+              "kind": "named"
+            }
+          ]
+        },
+        {
+          "specifier": "./scan.js",
+          "line": 12,
+          "kind": "import",
+          "bindings": [
+            {
+              "imported": "scanTree",
+              "local": "scanTree",
+              "kind": "named"
+            }
+          ]
+        },
+        {
+          "specifier": "./state.js",
+          "line": 13,
+          "kind": "import",
+          "bindings": [
+            {
+              "imported": "createStateStore",
+              "local": "createStateStore",
+              "kind": "named"
+            }
+          ]
+        },
+        {
+          "specifier": "./diff.js",
+          "line": 14,
+          "kind": "import",
+          "bindings": [
+            {
+              "imported": "diffSnapshots",
+              "local": "diffSnapshots",
+              "kind": "named"
+            }
+          ]
+        },
+        {
+          "specifier": "./render.js",
+          "line": 15,
+          "kind": "import",
+          "bindings": [
+            {
+              "imported": "renderContext",
+              "local": "renderContext",
+              "kind": "named"
+            },
+            {
+              "imported": "summarize",
+              "local": "summarize",
+              "kind": "named"
+            }
+          ]
+        }
+      ],
+      "calls": [
+        {
+          "name": "createStateStore",
+          "line": 28,
+          "from": "createSnapshotHooks",
+          "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1",
+          "qualifier": null
+        },
+        {
+          "name": "resolve",
+          "line": 32,
+          "from": "createSnapshotHooks",
+          "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1",
+          "qualifier": "Promise"
+        },
+        {
+          "name": "cwd",
+          "line": 34,
+          "from": "cwdOf",
+          "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1",
+          "qualifier": "process"
+        },
+        {
+          "name": "get",
+          "line": 37,
+          "from": "agentFor",
+          "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/function:agentFor@1",
+          "qualifier": "ctx"
+        },
+        {
+          "name": "get",
+          "line": 39,
+          "from": "agentFor",
+          "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/function:agentFor@1",
+          "qualifier": "agents"
+        },
+        {
+          "name": "cwdOf",
+          "line": 43,
+          "from": "capture",
+          "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/function:capture@1",
+          "qualifier": null
+        },
+        {
+          "name": "now",
+          "line": 43,
+          "from": "capture",
+          "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/function:capture@1",
+          "qualifier": null
+        },
+        {
+          "name": "scan",
+          "line": 43,
+          "from": "capture",
+          "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/function:capture@1",
+          "qualifier": null
+        },
+        {
+          "name": "save",
+          "line": 44,
+          "from": "capture",
+          "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/function:capture@1",
+          "qualifier": "store"
+        },
+        {
+          "name": "cwdOf",
+          "line": 49,
+          "from": "compareAndInject",
+          "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/function:compareAndInject@1",
+          "qualifier": null
+        },
+        {
+          "name": "baselineFor",
+          "line": 50,
+          "from": "compareAndInject",
+          "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/function:compareAndInject@1",
+          "qualifier": "store"
+        },
+        {
+          "name": "now",
+          "line": 52,
+          "from": "compareAndInject",
+          "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/function:compareAndInject@1",
+          "qualifier": null
+        },
+        {
+          "name": "scan",
+          "line": 52,
+          "from": "compareAndInject",
+          "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/function:compareAndInject@1",
+          "qualifier": null
+        },
+        {
+          "name": "diffSnapshots",
+          "line": 53,
+          "from": "compareAndInject",
+          "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/function:compareAndInject@1",
+          "qualifier": null
+        },
+        {
+          "name": "agentFor",
+          "line": 55,
+          "from": "compareAndInject",
+          "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/function:compareAndInject@1",
+          "qualifier": null
+        },
+        {
+          "name": "renderContext",
+          "line": 57,
+          "from": "compareAndInject",
+          "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/function:compareAndInject@1",
+          "qualifier": null
+        },
+        {
+          "name": "randomUUID",
+          "line": 59,
+          "from": "compareAndInject",
+          "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/function:compareAndInject@1",
+          "qualifier": null
+        },
+        {
+          "name": "summarize",
+          "line": 62,
+          "from": "compareAndInject",
+          "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/function:compareAndInject@1",
+          "qualifier": null
+        },
+        {
+          "name": "inject",
+          "line": 64,
+          "from": "compareAndInject",
+          "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/function:compareAndInject@1",
+          "qualifier": "agent"
+        },
+        {
+          "name": "push",
+          "line": 65,
+          "from": "compareAndInject",
+          "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/function:compareAndInject@1",
+          "qualifier": "injected"
+        },
+        {
+          "name": "catch",
+          "line": 69,
+          "from": "enqueue",
+          "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/function:enqueue@1",
+          "qualifier": "queue.then(task)"
+        },
+        {
+          "name": "then",
+          "line": 69,
+          "from": "enqueue",
+          "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/function:enqueue@1",
+          "qualifier": "queue"
+        },
+        {
+          "name": "push",
+          "line": 70,
+          "from": "",
+          "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/function:enqueue@1",
+          "qualifier": "errors"
+        },
+        {
+          "name": "capture",
+          "line": 81,
+          "from": "",
+          "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/method:handleSessionEvent@1",
+          "qualifier": null
+        },
+        {
+          "name": "enqueue",
+          "line": 81,
+          "from": "handleSessionEvent",
+          "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/method:handleSessionEvent@1",
+          "qualifier": null
+        },
+        {
+          "name": "compareAndInject",
+          "line": 82,
+          "from": "",
+          "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/method:handleSessionEvent@1",
+          "qualifier": null
+        },
+        {
+          "name": "enqueue",
+          "line": 82,
+          "from": "handleSessionEvent",
+          "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/method:handleSessionEvent@1",
+          "qualifier": null
+        }
+      ],
+      "diagnostic": {
+        "status": "parsed",
+        "errorCount": 0,
+        "missingCount": 0,
+        "issues": []
+      }
+    },
+    {
+      "path": "src/index.js",
+      "lang": "javascript",
+      "mtimeMs": 1796047428841.2256,
+      "symbols": [
+        {
+          "name": "name",
+          "kind": "variable",
+          "line": 22,
+          "endLine": 22,
+          "exported": true,
+          "signature": "name",
+          "file": "src/index.js",
+          "id": "sym:v1:src%2Findex.js#owner:name@1",
+          "scope": [],
+          "ordinal": 1
+        },
+        {
+          "name": "inject",
+          "kind": "variable",
+          "line": 25,
+          "endLine": 25,
+          "exported": true,
+          "signature": "inject",
+          "file": "src/index.js",
+          "id": "sym:v1:src%2Findex.js#owner:inject@1",
+          "scope": [],
+          "ordinal": 1
+        },
+        {
+          "name": "resolveHomeDir",
+          "kind": "function",
+          "line": 30,
+          "endLine": 33,
+          "exported": true,
+          "signature": "resolveHomeDir(env = process.env)",
+          "file": "src/index.js",
+          "id": "sym:v1:src%2Findex.js#function:resolveHomeDir@1",
+          "scope": [],
+          "ordinal": 1
+        },
+        {
+          "name": "apply",
+          "kind": "function",
+          "line": 41,
+          "endLine": 60,
+          "exported": true,
+          "signature": "apply(ctx, config)",
+          "file": "src/index.js",
+          "id": "sym:v1:src%2Findex.js#function:apply@1",
+          "scope": [],
+          "ordinal": 1
+        }
+      ],
+      "imports": [
+        "node:fs/promises",
+        "node:os",
+        "node:path",
+        "./config.js",
+        "./hooks.js"
+      ],
+      "importDetails": [
+        {
+          "specifier": "node:fs/promises",
+          "line": 16,
+          "kind": "import",
+          "bindings": [
+            {
+              "imported": "default",
+              "local": "fs",
+              "kind": "default"
+            }
+          ]
+        },
+        {
+          "specifier": "node:os",
+          "line": 17,
+          "kind": "import",
+          "bindings": [
+            {
+              "imported": "default",
+              "local": "os",
+              "kind": "default"
+            }
+          ]
+        },
+        {
+          "specifier": "node:path",
+          "line": 18,
+          "kind": "import",
+          "bindings": [
+            {
+              "imported": "default",
+              "local": "path",
+              "kind": "default"
+            }
+          ]
+        },
+        {
+          "specifier": "./config.js",
+          "line": 19,
+          "kind": "import",
+          "bindings": [
+            {
+              "imported": "resolveConfig",
+              "local": "resolveConfig",
+              "kind": "named"
+            },
+            {
+              "imported": "CONFIG_DEFAULTS",
+              "local": "CONFIG_DEFAULTS",
+              "kind": "named"
+            }
+          ]
+        },
+        {
+          "specifier": "./hooks.js",
+          "line": 20,
+          "kind": "import",
+          "bindings": [
+            {
+              "imported": "createSnapshotHooks",
+              "local": "createSnapshotHooks",
+              "kind": "named"
+            }
+          ]
+        }
+      ],
+      "calls": [
+        {
+          "name": "homedir",
+          "line": 32,
+          "from": "resolveHomeDir",
+          "fromId": "sym:v1:src%2Findex.js#function:resolveHomeDir@1",
+          "qualifier": "os"
+        },
+        {
+          "name": "join",
+          "line": 32,
+          "from": "resolveHomeDir",
+          "fromId": "sym:v1:src%2Findex.js#function:resolveHomeDir@1",
+          "qualifier": "path"
+        },
+        {
+          "name": "resolveConfig",
+          "line": 42,
+          "from": "apply",
+          "fromId": "sym:v1:src%2Findex.js#function:apply@1",
+          "qualifier": null
+        },
+        {
+          "name": "createSnapshotHooks",
+          "line": 45,
+          "from": "apply",
+          "fromId": "sym:v1:src%2Findex.js#function:apply@1",
+          "qualifier": null
+        },
+        {
+          "name": "resolveHomeDir",
+          "line": 45,
+          "from": "apply",
+          "fromId": "sym:v1:src%2Findex.js#function:apply@1",
+          "qualifier": null
+        },
+        {
+          "name": "handleSessionEvent",
+          "line": 47,
+          "from": "handler",
+          "fromId": "sym:v1:src%2Findex.js#function:apply@1",
+          "qualifier": "hooks"
+        },
+        {
+          "name": "on",
+          "line": 50,
+          "from": "apply",
+          "fromId": "sym:v1:src%2Findex.js#function:apply@1",
+          "qualifier": "ctx"
+        },
+        {
+          "name": "effect",
+          "line": 52,
+          "from": "apply",
+          "fromId": "sym:v1:src%2Findex.js#function:apply@1",
+          "qualifier": "ctx"
+        },
+        {
+          "name": "dispose",
+          "line": 53,
+          "from": "",
+          "fromId": "sym:v1:src%2Findex.js#function:apply@1",
+          "qualifier": null
+        },
+        {
+          "name": "defineProperty",
+          "line": 58,
+          "from": "apply",
+          "fromId": "sym:v1:src%2Findex.js#function:apply@1",
+          "qualifier": "Object"
+        }
+      ],
+      "diagnostic": {
+        "status": "parsed",
+        "errorCount": 0,
+        "missingCount": 0,
+        "issues": []
+      }
+    },
+    {
+      "path": "src/render.js",
+      "lang": "javascript",
+      "mtimeMs": 1796046513061.9944,
+      "symbols": [
+        {
+          "name": "section",
+          "kind": "function",
+          "line": 11,
+          "endLine": 17,
+          "exported": false,
+          "signature": "section(title, group)",
+          "file": "src/render.js",
+          "id": "sym:v1:src%2Frender.js#function:section@1",
+          "scope": [],
+          "ordinal": 1
+        },
+        {
+          "name": "renderContext",
+          "kind": "function",
+          "line": 23,
+          "endLine": 37,
+          "exported": true,
+          "signature": "renderContext(diff)",
+          "file": "src/render.js",
+          "id": "sym:v1:src%2Frender.js#function:renderContext@1",
+          "scope": [],
+          "ordinal": 1
+        },
+        {
+          "name": "summarize",
+          "kind": "function",
+          "line": 40,
+          "endLine": 46,
+          "exported": true,
+          "signature": "summarize(diff)",
+          "file": "src/render.js",
+          "id": "sym:v1:src%2Frender.js#function:summarize@1",
+          "scope": [],
+          "ordinal": 1
+        }
+      ],
+      "imports": [],
+      "importDetails": [],
+      "calls": [
+        {
+          "name": "push",
+          "line": 14,
+          "from": "section",
+          "fromId": "sym:v1:src%2Frender.js#function:section@1",
+          "qualifier": "lines"
+        },
+        {
+          "name": "push",
+          "line": 15,
+          "from": "section",
+          "fromId": "sym:v1:src%2Frender.js#function:section@1",
+          "qualifier": "lines"
+        },
+        {
+          "name": "push",
+          "line": 31,
+          "from": "renderContext",
+          "fromId": "sym:v1:src%2Frender.js#function:renderContext@1",
+          "qualifier": "lines"
+        },
+        {
+          "name": "section",
+          "line": 31,
+          "from": "renderContext",
+          "fromId": "sym:v1:src%2Frender.js#function:renderContext@1",
+          "qualifier": null
+        },
+        {
+          "name": "push",
+          "line": 32,
+          "from": "renderContext",
+          "fromId": "sym:v1:src%2Frender.js#function:renderContext@1",
+          "qualifier": "lines"
+        },
+        {
+          "name": "section",
+          "line": 32,
+          "from": "renderContext",
+          "fromId": "sym:v1:src%2Frender.js#function:renderContext@1",
+          "qualifier": null
+        },
+        {
+          "name": "push",
+          "line": 33,
+          "from": "renderContext",
+          "fromId": "sym:v1:src%2Frender.js#function:renderContext@1",
+          "qualifier": "lines"
+        },
+        {
+          "name": "section",
+          "line": 33,
+          "from": "renderContext",
+          "fromId": "sym:v1:src%2Frender.js#function:renderContext@1",
+          "qualifier": null
+        },
+        {
+          "name": "includes",
+          "line": 34,
+          "from": "renderContext",
+          "fromId": "sym:v1:src%2Frender.js#function:renderContext@1",
+          "qualifier": "diff.suppressed"
+        },
+        {
+          "name": "push",
+          "line": 34,
+          "from": "renderContext",
+          "fromId": "sym:v1:src%2Frender.js#function:renderContext@1",
+          "qualifier": "lines"
+        },
+        {
+          "name": "includes",
+          "line": 35,
+          "from": "renderContext",
+          "fromId": "sym:v1:src%2Frender.js#function:renderContext@1",
+          "qualifier": "diff.suppressed"
+        },
+        {
+          "name": "push",
+          "line": 35,
+          "from": "renderContext",
+          "fromId": "sym:v1:src%2Frender.js#function:renderContext@1",
+          "qualifier": "lines"
+        },
+        {
+          "name": "join",
+          "line": 36,
+          "from": "renderContext",
+          "fromId": "sym:v1:src%2Frender.js#function:renderContext@1",
+          "qualifier": "lines"
+        },
+        {
+          "name": "push",
+          "line": 42,
+          "from": "summarize",
+          "fromId": "sym:v1:src%2Frender.js#function:summarize@1",
+          "qualifier": "parts"
+        },
+        {
+          "name": "push",
+          "line": 43,
+          "from": "summarize",
+          "fromId": "sym:v1:src%2Frender.js#function:summarize@1",
+          "qualifier": "parts"
+        },
+        {
+          "name": "push",
+          "line": 44,
+          "from": "summarize",
+          "fromId": "sym:v1:src%2Frender.js#function:summarize@1",
+          "qualifier": "parts"
+        },
+        {
+          "name": "join",
+          "line": 45,
+          "from": "summarize",
+          "fromId": "sym:v1:src%2Frender.js#function:summarize@1",
+          "qualifier": "parts"
+        },
+        {
+          "name": "slice",
+          "line": 45,
+          "from": "summarize",
+          "fromId": "sym:v1:src%2Frender.js#function:summarize@1",
+          "qualifier": "('工作目录变化: ' + parts.join(', '))"
+        }
+      ],
+      "diagnostic": {
+        "status": "parsed",
+        "errorCount": 0,
+        "missingCount": 0,
+        "issues": []
+      }
+    },
+    {
+      "path": "src/scan.js",
+      "lang": "javascript",
+      "mtimeMs": 1796046513062.0789,
+      "symbols": [
+        {
+          "name": "POSIX_SEP",
+          "kind": "variable",
+          "line": 14,
+          "endLine": 14,
+          "exported": false,
+          "signature": "POSIX_SEP",
+          "file": "src/scan.js",
+          "id": "sym:v1:src%2Fscan.js#owner:POSIX_SEP@1",
+          "scope": [],
+          "ordinal": 1
+        },
+        {
+          "name": "toPosix",
+          "kind": "function",
+          "line": 17,
+          "endLine": 19,
+          "exported": true,
+          "signature": "toPosix(p)",
+          "file": "src/scan.js",
+          "id": "sym:v1:src%2Fscan.js#function:toPosix@1",
+          "scope": [],
+          "ordinal": 1
+        },
+        {
+          "name": "isIgnoredDir",
+          "kind": "function",
+          "line": 21,
+          "endLine": 24,
+          "exported": true,
+          "signature": "isIgnoredDir(name, ignoreDirs)",
+          "file": "src/scan.js",
+          "id": "sym:v1:src%2Fscan.js#function:isIgnoredDir@1",
+          "scope": [],
+          "ordinal": 1
+        },
+        {
+          "name": "scanTree",
+          "kind": "function",
+          "line": 36,
+          "endLine": 79,
+          "exported": true,
+          "signature": "scanTree({ cwd, fs, ignoreDirs, maxFiles, now = Date.now() })",
+          "file": "src/scan.js",
+          "id": "sym:v1:src%2Fscan.js#function:scanTree@1",
+          "scope": [],
+          "ordinal": 1
+        },
+        {
+          "name": "walk",
+          "kind": "function",
+          "line": 43,
+          "endLine": 75,
+          "exported": false,
+          "signature": "walk(absDir, relDir)",
+          "file": "src/scan.js",
+          "id": "sym:v1:src%2Fscan.js#function:scanTree@1/function:walk@1",
+          "scope": [
+            {
+              "kind": "function",
+              "name": "scanTree",
+              "ordinal": 1
+            }
+          ],
+          "ordinal": 1
+        }
+      ],
+      "imports": [],
+      "importDetails": [],
+      "calls": [
+        {
+          "name": "replace",
+          "line": 18,
+          "from": "toPosix",
+          "fromId": "sym:v1:src%2Fscan.js#function:toPosix@1",
+          "qualifier": "p"
+        },
+        {
+          "name": "toLowerCase",
+          "line": 22,
+          "from": "isIgnoredDir",
+          "fromId": "sym:v1:src%2Fscan.js#function:isIgnoredDir@1",
+          "qualifier": "name"
+        },
+        {
+          "name": "some",
+          "line": 23,
+          "from": "isIgnoredDir",
+          "fromId": "sym:v1:src%2Fscan.js#function:isIgnoredDir@1",
+          "qualifier": "ignoreDirs"
+        },
+        {
+          "name": "toLowerCase",
+          "line": 23,
+          "from": "",
+          "fromId": "sym:v1:src%2Fscan.js#function:isIgnoredDir@1",
+          "qualifier": "entry"
+        },
+        {
+          "name": "now",
+          "line": 36,
+          "from": "scanTree",
+          "fromId": "sym:v1:src%2Fscan.js#function:scanTree@1",
+          "qualifier": "Date"
+        },
+        {
+          "name": "readdir",
+          "line": 47,
+          "from": "walk",
+          "fromId": "sym:v1:src%2Fscan.js#function:scanTree@1/function:walk@1",
+          "qualifier": "fs"
+        },
+        {
+          "name": "sort",
+          "line": 52,
+          "from": "walk",
+          "fromId": "sym:v1:src%2Fscan.js#function:scanTree@1/function:walk@1",
+          "qualifier": "[...entries]"
+        },
+        {
+          "name": "isDirectory",
+          "line": 56,
+          "from": "walk",
+          "fromId": "sym:v1:src%2Fscan.js#function:scanTree@1/function:walk@1",
+          "qualifier": "entry"
+        },
+        {
+          "name": "isIgnoredDir",
+          "line": 57,
+          "from": "walk",
+          "fromId": "sym:v1:src%2Fscan.js#function:scanTree@1/function:walk@1",
+          "qualifier": null
+        },
+        {
+          "name": "walk",
+          "line": 58,
+          "from": "walk",
+          "fromId": "sym:v1:src%2Fscan.js#function:scanTree@1/function:walk@1",
+          "qualifier": null
+        },
+        {
+          "name": "isFile",
+          "line": 61,
+          "from": "walk",
+          "fromId": "sym:v1:src%2Fscan.js#function:scanTree@1/function:walk@1",
+          "qualifier": "entry"
+        },
+        {
+          "name": "lstat",
+          "line": 68,
+          "from": "walk",
+          "fromId": "sym:v1:src%2Fscan.js#function:scanTree@1/function:walk@1",
+          "qualifier": "fs"
+        },
+        {
+          "name": "Number",
+          "line": 72,
+          "from": "walk",
+          "fromId": "sym:v1:src%2Fscan.js#function:scanTree@1/function:walk@1",
+          "qualifier": null
+        },
+        {
+          "name": "toPosix",
+          "line": 72,
+          "from": "walk",
+          "fromId": "sym:v1:src%2Fscan.js#function:scanTree@1/function:walk@1",
+          "qualifier": null
+        },
+        {
+          "name": "walk",
+          "line": 77,
+          "from": "scanTree",
+          "fromId": "sym:v1:src%2Fscan.js#function:scanTree@1",
+          "qualifier": null
+        }
+      ],
+      "diagnostic": {
+        "status": "parsed",
+        "errorCount": 0,
+        "missingCount": 0,
+        "issues": []
+      }
+    },
+    {
+      "path": "src/state.js",
+      "lang": "javascript",
+      "mtimeMs": 1796046513062.1372,
+      "symbols": [
+        {
+          "name": "createStateStore",
+          "kind": "function",
+          "line": 20,
+          "endLine": 60,
+          "exported": true,
+          "signature": "createStateStore({ homeDir, storageDir, fs })",
+          "file": "src/state.js",
+          "id": "sym:v1:src%2Fstate.js#function:createStateStore@1",
+          "scope": [],
+          "ordinal": 1
+        },
+        {
+          "name": "baselineFor",
+          "kind": "method",
+          "line": 36,
+          "endLine": 45,
+          "exported": false,
+          "signature": "baselineFor(sessionId, cwd)",
+          "file": "src/state.js",
+          "id": "sym:v1:src%2Fstate.js#function:createStateStore@1/method:baselineFor@1",
+          "scope": [
+            {
+              "kind": "function",
+              "name": "createStateStore",
+              "ordinal": 1
+            }
+          ],
+          "ordinal": 1
+        },
+        {
+          "name": "save",
+          "kind": "method",
+          "line": 53,
+          "endLine": 58,
+          "exported": false,
+          "signature": "save(sessionId, snapshot)",
+          "file": "src/state.js",
+          "id": "sym:v1:src%2Fstate.js#function:createStateStore@1/method:save@1",
+          "scope": [
+            {
+              "kind": "function",
+              "name": "createStateStore",
+              "ordinal": 1
+            }
+          ],
+          "ordinal": 1
+        }
+      ],
+      "imports": [
+        "./store.js"
+      ],
+      "importDetails": [
+        {
+          "specifier": "./store.js",
+          "line": 10,
+          "kind": "import",
+          "bindings": [
+            {
+              "imported": "snapshotPath",
+              "local": "snapshotPath",
+              "kind": "named"
+            },
+            {
+              "imported": "readSnapshot",
+              "local": "readSnapshot",
+              "kind": "named"
+            },
+            {
+              "imported": "writeSnapshot",
+              "local": "writeSnapshot",
+              "kind": "named"
+            }
+          ]
+        }
+      ],
+      "calls": [
+        {
+          "name": "Map",
+          "line": 22,
+          "from": "createStateStore",
+          "fromId": "sym:v1:src%2Fstate.js#function:createStateStore@1",
+          "qualifier": null
+        },
+        {
+          "name": "snapshotPath",
+          "line": 24,
+          "from": "fileOf",
+          "fromId": "sym:v1:src%2Fstate.js#function:createStateStore@1",
+          "qualifier": null
+        },
+        {
+          "name": "get",
+          "line": 37,
+          "from": "baselineFor",
+          "fromId": "sym:v1:src%2Fstate.js#function:createStateStore@1/method:baselineFor@1",
+          "qualifier": "cache"
+        },
+        {
+          "name": "fileOf",
+          "line": 39,
+          "from": "baselineFor",
+          "fromId": "sym:v1:src%2Fstate.js#function:createStateStore@1/method:baselineFor@1",
+          "qualifier": null
+        },
+        {
+          "name": "readSnapshot",
+          "line": 39,
+          "from": "baselineFor",
+          "fromId": "sym:v1:src%2Fstate.js#function:createStateStore@1/method:baselineFor@1",
+          "qualifier": null
+        },
+        {
+          "name": "set",
+          "line": 40,
+          "from": "baselineFor",
+          "fromId": "sym:v1:src%2Fstate.js#function:createStateStore@1/method:baselineFor@1",
+          "qualifier": "cache"
+        },
+        {
+          "name": "fileOf",
+          "line": 54,
+          "from": "save",
+          "fromId": "sym:v1:src%2Fstate.js#function:createStateStore@1/method:save@1",
+          "qualifier": null
+        },
+        {
+          "name": "writeSnapshot",
+          "line": 55,
+          "from": "save",
+          "fromId": "sym:v1:src%2Fstate.js#function:createStateStore@1/method:save@1",
+          "qualifier": null
+        },
+        {
+          "name": "set",
+          "line": 56,
+          "from": "save",
+          "fromId": "sym:v1:src%2Fstate.js#function:createStateStore@1/method:save@1",
+          "qualifier": "cache"
+        }
+      ],
+      "diagnostic": {
+        "status": "parsed",
+        "errorCount": 0,
+        "missingCount": 0,
+        "issues": []
+      }
+    },
+    {
+      "path": "src/store.js",
+      "lang": "javascript",
+      "mtimeMs": 1796046513062.1946,
+      "symbols": [
+        {
+          "name": "safeSessionFileName",
+          "kind": "function",
+          "line": 12,
+          "endLine": 15,
+          "exported": true,
+          "signature": "safeSessionFileName(sessionId)",
+          "file": "src/store.js",
+          "id": "sym:v1:src%2Fstore.js#function:safeSessionFileName@1",
+          "scope": [],
+          "ordinal": 1
+        },
+        {
+          "name": "snapshotPath",
+          "kind": "function",
+          "line": 25,
+          "endLine": 28,
+          "exported": true,
+          "signature": "snapshotPath({ homeDir, storageDir, sessionId })",
+          "file": "src/store.js",
+          "id": "sym:v1:src%2Fstore.js#function:snapshotPath@1",
+          "scope": [],
+          "ordinal": 1
+        },
+        {
+          "name": "readSnapshot",
+          "kind": "function",
+          "line": 36,
+          "endLine": 51,
+          "exported": true,
+          "signature": "readSnapshot(filePath, fs)",
+          "file": "src/store.js",
+          "id": "sym:v1:src%2Fstore.js#function:readSnapshot@1",
+          "scope": [],
+          "ordinal": 1
+        },
+        {
+          "name": "writeSnapshot",
+          "kind": "function",
+          "line": 60,
+          "endLine": 65,
+          "exported": true,
+          "signature": "writeSnapshot(filePath, snapshot, fs)",
+          "file": "src/store.js",
+          "id": "sym:v1:src%2Fstore.js#function:writeSnapshot@1",
+          "scope": [],
+          "ordinal": 1
+        }
+      ],
+      "imports": [
+        "node:path"
+      ],
+      "importDetails": [
+        {
+          "specifier": "node:path",
+          "line": 9,
+          "kind": "import",
+          "bindings": [
+            {
+              "imported": "default",
+              "local": "path",
+              "kind": "default"
+            }
+          ]
+        }
+      ],
+      "calls": [
+        {
+          "name": "replace",
+          "line": 13,
+          "from": "safeSessionFileName",
+          "fromId": "sym:v1:src%2Fstore.js#function:safeSessionFileName@1",
+          "qualifier": "String(sessionId)"
+        },
+        {
+          "name": "String",
+          "line": 13,
+          "from": "safeSessionFileName",
+          "fromId": "sym:v1:src%2Fstore.js#function:safeSessionFileName@1",
+          "qualifier": null
+        },
+        {
+          "name": "isAbsolute",
+          "line": 26,
+          "from": "snapshotPath",
+          "fromId": "sym:v1:src%2Fstore.js#function:snapshotPath@1",
+          "qualifier": "path"
+        },
+        {
+          "name": "join",
+          "line": 26,
+          "from": "snapshotPath",
+          "fromId": "sym:v1:src%2Fstore.js#function:snapshotPath@1",
+          "qualifier": "path"
+        },
+        {
+          "name": "join",
+          "line": 27,
+          "from": "snapshotPath",
+          "fromId": "sym:v1:src%2Fstore.js#function:snapshotPath@1",
+          "qualifier": "path"
+        },
+        {
+          "name": "safeSessionFileName",
+          "line": 27,
+          "from": "snapshotPath",
+          "fromId": "sym:v1:src%2Fstore.js#function:snapshotPath@1",
+          "qualifier": null
+        },
+        {
+          "name": "readFile",
+          "line": 39,
+          "from": "readSnapshot",
+          "fromId": "sym:v1:src%2Fstore.js#function:readSnapshot@1",
+          "qualifier": "fs"
+        },
+        {
+          "name": "parse",
+          "line": 44,
+          "from": "readSnapshot",
+          "fromId": "sym:v1:src%2Fstore.js#function:readSnapshot@1",
+          "qualifier": "JSON"
+        },
+        {
+          "name": "dirname",
+          "line": 61,
+          "from": "writeSnapshot",
+          "fromId": "sym:v1:src%2Fstore.js#function:writeSnapshot@1",
+          "qualifier": "path"
+        },
+        {
+          "name": "mkdir",
+          "line": 61,
+          "from": "writeSnapshot",
+          "fromId": "sym:v1:src%2Fstore.js#function:writeSnapshot@1",
+          "qualifier": "fs"
+        },
+        {
+          "name": "now",
+          "line": 62,
+          "from": "writeSnapshot",
+          "fromId": "sym:v1:src%2Fstore.js#function:writeSnapshot@1",
+          "qualifier": "Date"
+        },
+        {
+          "name": "stringify",
+          "line": 63,
+          "from": "writeSnapshot",
+          "fromId": "sym:v1:src%2Fstore.js#function:writeSnapshot@1",
+          "qualifier": "JSON"
+        },
+        {
+          "name": "writeFile",
+          "line": 63,
+          "from": "writeSnapshot",
+          "fromId": "sym:v1:src%2Fstore.js#function:writeSnapshot@1",
+          "qualifier": "fs"
+        },
+        {
+          "name": "rename",
+          "line": 64,
+          "from": "writeSnapshot",
+          "fromId": "sym:v1:src%2Fstore.js#function:writeSnapshot@1",
+          "qualifier": "fs"
+        }
+      ],
+      "diagnostic": {
+        "status": "parsed",
+        "errorCount": 0,
+        "missingCount": 0,
+        "issues": []
+      }
+    },
+    {
+      "path": "tests/config.test.mjs",
+      "lang": "javascript",
+      "mtimeMs": 1796047429024.8792,
+      "symbols": [],
+      "imports": [
+        "node:test",
+        "node:assert/strict",
+        "./helpers/fake-fs.mjs",
+        "../src/scan.js",
+        "../src/config.js"
+      ],
+      "importDetails": [
+        {
+          "specifier": "node:test",
+          "line": 4,
+          "kind": "import",
+          "bindings": [
+            {
+              "imported": "default",
+              "local": "test",
+              "kind": "default"
+            }
+          ]
+        },
+        {
+          "specifier": "node:assert/strict",
+          "line": 5,
+          "kind": "import",
+          "bindings": [
+            {
+              "imported": "default",
+              "local": "assert",
+              "kind": "default"
+            }
+          ]
+        },
+        {
+          "specifier": "./helpers/fake-fs.mjs",
+          "line": 6,
+          "kind": "import",
+          "bindings": [
+            {
+              "imported": "createFakeFs",
+              "local": "createFakeFs",
+              "kind": "named"
+            }
+          ]
+        },
+        {
+          "specifier": "../src/scan.js",
+          "line": 7,
+          "kind": "import",
+          "bindings": [
+            {
+              "imported": "scanTree",
+              "local": "scanTree",
+              "kind": "named"
+            }
+          ]
+        },
+        {
+          "specifier": "../src/config.js",
+          "line": 8,
+          "kind": "import",
+          "bindings": [
+            {
+              "imported": "resolveConfig",
+              "local": "resolveConfig",
+              "kind": "named"
+            },
+            {
+              "imported": "CONFIG_DEFAULTS",
+              "local": "CONFIG_DEFAULTS",
+              "kind": "named"
+            }
+          ]
+        }
+      ],
+      "calls": [
+        {
+          "name": "test",
+          "line": 10,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "createFakeFs",
+          "line": 11,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "resolveConfig",
+          "line": 21,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "scanTree",
+          "line": 22,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "deepEqual",
+          "line": 23,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "keys",
+          "line": 23,
+          "from": "",
+          "fromId": null,
+          "qualifier": "Object"
+        },
+        {
+          "name": "sort",
+          "line": 23,
+          "from": "",
+          "fromId": null,
+          "qualifier": "Object.keys(snap.files)"
+        },
+        {
+          "name": "test",
+          "line": 26,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "createFakeFs",
+          "line": 27,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "resolveConfig",
+          "line": 28,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "scanTree",
+          "line": 29,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "deepEqual",
+          "line": 30,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "keys",
+          "line": 30,
+          "from": "",
+          "fromId": null,
+          "qualifier": "Object"
+        },
+        {
+          "name": "test",
+          "line": 33,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "createFakeFs",
+          "line": 36,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "scanTree",
+          "line": 37,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "equal",
+          "line": 38,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "equal",
+          "line": 39,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "keys",
+          "line": 39,
+          "from": "",
+          "fromId": null,
+          "qualifier": "Object"
+        },
+        {
+          "name": "test",
+          "line": 42,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "createFakeFs",
+          "line": 43,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "scanTree",
+          "line": 44,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "equal",
+          "line": 45,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "test",
+          "line": 48,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "resolveConfig",
+          "line": 49,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "equal",
+          "line": 50,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "equal",
+          "line": 51,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "deepEqual",
+          "line": 52,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "equal",
+          "line": 53,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "equal",
+          "line": 54,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "equal",
+          "line": 55,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "equal",
+          "line": 56,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "resolveConfig",
+          "line": 56,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        }
+      ],
+      "diagnostic": {
+        "status": "parsed",
+        "errorCount": 0,
+        "missingCount": 0,
+        "issues": []
+      }
+    },
+    {
+      "path": "tests/diff.test.mjs",
+      "lang": "javascript",
+      "mtimeMs": 1796047428939.6196,
+      "symbols": [
+        {
+          "name": "snap",
+          "kind": "variable",
+          "line": 9,
+          "endLine": 9,
+          "exported": false,
+          "signature": "snap",
+          "file": "tests/diff.test.mjs",
+          "id": "sym:v1:tests%2Fdiff.test.mjs#owner:snap@1",
+          "scope": [],
+          "ordinal": 1
+        }
+      ],
+      "imports": [
+        "node:test",
+        "node:assert/strict",
+        "../src/diff.js",
+        "../src/render.js"
+      ],
+      "importDetails": [
+        {
+          "specifier": "node:test",
+          "line": 4,
+          "kind": "import",
+          "bindings": [
+            {
+              "imported": "default",
+              "local": "test",
+              "kind": "default"
+            }
+          ]
+        },
+        {
+          "specifier": "node:assert/strict",
+          "line": 5,
+          "kind": "import",
+          "bindings": [
+            {
+              "imported": "default",
+              "local": "assert",
+              "kind": "default"
+            }
+          ]
+        },
+        {
+          "specifier": "../src/diff.js",
+          "line": 6,
+          "kind": "import",
+          "bindings": [
+            {
+              "imported": "diffSnapshots",
+              "local": "diffSnapshots",
+              "kind": "named"
+            }
+          ]
+        },
+        {
+          "specifier": "../src/render.js",
+          "line": 7,
+          "kind": "import",
+          "bindings": [
+            {
+              "imported": "renderContext",
+              "local": "renderContext",
+              "kind": "named"
+            }
+          ]
+        }
+      ],
+      "calls": [
+        {
+          "name": "test",
+          "line": 11,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "snap",
+          "line": 12,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "snap",
+          "line": 18,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "diffSnapshots",
+          "line": 24,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "deepEqual",
+          "line": 25,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "deepEqual",
+          "line": 26,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "deepEqual",
+          "line": 27,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "equal",
+          "line": 28,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "test",
+          "line": 31,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "snap",
+          "line": 32,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "diffSnapshots",
+          "line": 33,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "snap",
+          "line": 33,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "deepEqual",
+          "line": 34,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "deepEqual",
+          "line": 35,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "deepEqual",
+          "line": 36,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "equal",
+          "line": 37,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "test",
+          "line": 40,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "snap",
+          "line": 41,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "padStart",
+          "line": 43,
+          "from": "",
+          "fromId": null,
+          "qualifier": "String(i)"
+        },
+        {
+          "name": "String",
+          "line": 43,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "diffSnapshots",
+          "line": 44,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "snap",
+          "line": 44,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "equal",
+          "line": 45,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "equal",
+          "line": 46,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "equal",
+          "line": 47,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "test",
+          "line": 50,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "snap",
+          "line": 51,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "snap",
+          "line": 52,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "diffSnapshots",
+          "line": 53,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "equal",
+          "line": 54,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "equal",
+          "line": 55,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "test",
+          "line": 58,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "snap",
+          "line": 59,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "snap",
+          "line": 60,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "diffSnapshots",
+          "line": 61,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "deepEqual",
+          "line": 62,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "deepEqual",
+          "line": 63,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "test",
+          "line": 66,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "snap",
+          "line": 67,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "snap",
+          "line": 68,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "diffSnapshots",
+          "line": 69,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "deepEqual",
+          "line": 70,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "deepEqual",
+          "line": 71,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "test",
+          "line": 74,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "snap",
+          "line": 75,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "snap",
+          "line": 76,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "deepEqual",
+          "line": 77,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "diffSnapshots",
+          "line": 77,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "test",
+          "line": 79,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "padStart",
+          "line": 83,
+          "from": "",
+          "fromId": null,
+          "qualifier": "String(i)"
+        },
+        {
+          "name": "String",
+          "line": 83,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "diffSnapshots",
+          "line": 87,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "equal",
+          "line": 88,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "equal",
+          "line": 89,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "equal",
+          "line": 90,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "renderContext",
+          "line": 92,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "match",
+          "line": 93,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "equal",
+          "line": 94,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "filter",
+          "line": 94,
+          "from": "",
+          "fromId": null,
+          "qualifier": "body.split('\\n')"
+        },
+        {
+          "name": "split",
+          "line": 94,
+          "from": "",
+          "fromId": null,
+          "qualifier": "body"
+        },
+        {
+          "name": "startsWith",
+          "line": 94,
+          "from": "",
+          "fromId": null,
+          "qualifier": "line"
+        }
+      ],
+      "diagnostic": {
+        "status": "parsed",
+        "errorCount": 0,
+        "missingCount": 0,
+        "issues": []
+      }
+    },
+    {
+      "path": "tests/helpers/fake-fs.mjs",
+      "lang": "javascript",
+      "mtimeMs": 1796046513062.7566,
+      "symbols": [
+        {
+          "name": "toPosix",
+          "kind": "variable",
+          "line": 10,
+          "endLine": 10,
+          "exported": false,
+          "signature": "toPosix",
+          "file": "tests/helpers/fake-fs.mjs",
+          "id": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#owner:toPosix@1",
+          "scope": [],
+          "ordinal": 1
+        },
+        {
+          "name": "createFakeFs",
+          "kind": "function",
+          "line": 16,
+          "endLine": 139,
+          "exported": true,
+          "signature": "createFakeFs(tree = {})",
+          "file": "tests/helpers/fake-fs.mjs",
+          "id": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1",
+          "scope": [],
+          "ordinal": 1
+        },
+        {
+          "name": "readdir",
+          "kind": "method",
+          "line": 48,
+          "endLine": 77,
+          "exported": false,
+          "signature": "readdir(directory)",
+          "file": "tests/helpers/fake-fs.mjs",
+          "id": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1/method:readdir@1",
+          "scope": [
+            {
+              "kind": "function",
+              "name": "createFakeFs",
+              "ordinal": 1
+            }
+          ],
+          "ordinal": 1
+        },
+        {
+          "name": "lstat",
+          "kind": "method",
+          "line": 78,
+          "endLine": 88,
+          "exported": false,
+          "signature": "lstat(target)",
+          "file": "tests/helpers/fake-fs.mjs",
+          "id": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1/method:lstat@1",
+          "scope": [
+            {
+              "kind": "function",
+              "name": "createFakeFs",
+              "ordinal": 1
+            }
+          ],
+          "ordinal": 1
+        },
+        {
+          "name": "readFile",
+          "kind": "method",
+          "line": 89,
+          "endLine": 94,
+          "exported": false,
+          "signature": "readFile(target)",
+          "file": "tests/helpers/fake-fs.mjs",
+          "id": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1/method:readFile@1",
+          "scope": [
+            {
+              "kind": "function",
+              "name": "createFakeFs",
+              "ordinal": 1
+            }
+          ],
+          "ordinal": 1
+        },
+        {
+          "name": "writeFile",
+          "kind": "method",
+          "line": 95,
+          "endLine": 101,
+          "exported": false,
+          "signature": "writeFile(target, data)",
+          "file": "tests/helpers/fake-fs.mjs",
+          "id": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1/method:writeFile@1",
+          "scope": [
+            {
+              "kind": "function",
+              "name": "createFakeFs",
+              "ordinal": 1
+            }
+          ],
+          "ordinal": 1
+        },
+        {
+          "name": "mkdir",
+          "kind": "method",
+          "line": 102,
+          "endLine": 107,
+          "exported": false,
+          "signature": "mkdir(target)",
+          "file": "tests/helpers/fake-fs.mjs",
+          "id": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1/method:mkdir@1",
+          "scope": [
+            {
+              "kind": "function",
+              "name": "createFakeFs",
+              "ordinal": 1
+            }
+          ],
+          "ordinal": 1
+        },
+        {
+          "name": "rename",
+          "kind": "method",
+          "line": 108,
+          "endLine": 114,
+          "exported": false,
+          "signature": "rename(from, to)",
+          "file": "tests/helpers/fake-fs.mjs",
+          "id": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1/method:rename@1",
+          "scope": [
+            {
+              "kind": "function",
+              "name": "createFakeFs",
+              "ordinal": 1
+            }
+          ],
+          "ordinal": 1
+        },
+        {
+          "name": "contentOf",
+          "kind": "method",
+          "line": 116,
+          "endLine": 118,
+          "exported": false,
+          "signature": "contentOf(rel)",
+          "file": "tests/helpers/fake-fs.mjs",
+          "id": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1/method:contentOf@1",
+          "scope": [
+            {
+              "kind": "function",
+              "name": "createFakeFs",
+              "ordinal": 1
+            }
+          ],
+          "ordinal": 1
+        },
+        {
+          "name": "touch",
+          "kind": "method",
+          "line": 120,
+          "endLine": 133,
+          "exported": false,
+          "signature": "touch(rel, { mtimeMs, size, content } = {})",
+          "file": "tests/helpers/fake-fs.mjs",
+          "id": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1/method:touch@1",
+          "scope": [
+            {
+              "kind": "function",
+              "name": "createFakeFs",
+              "ordinal": 1
+            }
+          ],
+          "ordinal": 1
+        },
+        {
+          "name": "remove",
+          "kind": "method",
+          "line": 134,
+          "endLine": 136,
+          "exported": false,
+          "signature": "remove(rel)",
+          "file": "tests/helpers/fake-fs.mjs",
+          "id": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1/method:remove@1",
+          "scope": [
+            {
+              "kind": "function",
+              "name": "createFakeFs",
+              "ordinal": 1
+            }
+          ],
+          "ordinal": 1
+        }
+      ],
+      "imports": [
+        "node:path"
+      ],
+      "importDetails": [
+        {
+          "specifier": "node:path",
+          "line": 8,
+          "kind": "import",
+          "bindings": [
+            {
+              "imported": "default",
+              "local": "path",
+              "kind": "default"
+            }
+          ]
+        }
+      ],
+      "calls": [
+        {
+          "name": "replace",
+          "line": 10,
+          "from": "toPosix",
+          "fromId": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#owner:toPosix@1",
+          "qualifier": "p"
+        },
+        {
+          "name": "Map",
+          "line": 18,
+          "from": "createFakeFs",
+          "fromId": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1",
+          "qualifier": null
+        },
+        {
+          "name": "Set",
+          "line": 19,
+          "from": "createFakeFs",
+          "fromId": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1",
+          "qualifier": null
+        },
+        {
+          "name": "entries",
+          "line": 20,
+          "from": "createFakeFs",
+          "fromId": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1",
+          "qualifier": "Object"
+        },
+        {
+          "name": "toPosix",
+          "line": 21,
+          "from": "createFakeFs",
+          "fromId": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1",
+          "qualifier": null
+        },
+        {
+          "name": "repeat",
+          "line": 22,
+          "from": "createFakeFs",
+          "fromId": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1",
+          "qualifier": "'x'"
+        },
+        {
+          "name": "set",
+          "line": 23,
+          "from": "createFakeFs",
+          "fromId": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1",
+          "qualifier": "files"
+        },
+        {
+          "name": "split",
+          "line": 28,
+          "from": "createFakeFs",
+          "fromId": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1",
+          "qualifier": "p"
+        },
+        {
+          "name": "add",
+          "line": 29,
+          "from": "createFakeFs",
+          "fromId": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1",
+          "qualifier": "dirs"
+        },
+        {
+          "name": "join",
+          "line": 29,
+          "from": "createFakeFs",
+          "fromId": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1",
+          "qualifier": "parts.slice(0, i)"
+        },
+        {
+          "name": "slice",
+          "line": 29,
+          "from": "createFakeFs",
+          "fromId": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1",
+          "qualifier": "parts"
+        },
+        {
+          "name": "toPosix",
+          "line": 40,
+          "from": "abs",
+          "fromId": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1",
+          "qualifier": null
+        },
+        {
+          "name": "replace",
+          "line": 41,
+          "from": "abs",
+          "fromId": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1",
+          "qualifier": "posix"
+        },
+        {
+          "name": "startsWith",
+          "line": 41,
+          "from": "abs",
+          "fromId": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1",
+          "qualifier": "posix"
+        },
+        {
+          "name": "replace",
+          "line": 42,
+          "from": "abs",
+          "fromId": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1",
+          "qualifier": "posix"
+        },
+        {
+          "name": "abs",
+          "line": 50,
+          "from": "readdir",
+          "fromId": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1/method:readdir@1",
+          "qualifier": null
+        },
+        {
+          "name": "has",
+          "line": 51,
+          "from": "readdir",
+          "fromId": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1/method:readdir@1",
+          "qualifier": "dirs"
+        },
+        {
+          "name": "Error",
+          "line": 52,
+          "from": "readdir",
+          "fromId": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1/method:readdir@1",
+          "qualifier": null
+        },
+        {
+          "name": "Map",
+          "line": 57,
+          "from": "readdir",
+          "fromId": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1/method:readdir@1",
+          "qualifier": null
+        },
+        {
+          "name": "startsWith",
+          "line": 59,
+          "from": "readdir",
+          "fromId": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1/method:readdir@1",
+          "qualifier": "dir"
+        },
+        {
+          "name": "slice",
+          "line": 60,
+          "from": "readdir",
+          "fromId": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1/method:readdir@1",
+          "qualifier": "dir"
+        },
+        {
+          "name": "includes",
+          "line": 61,
+          "from": "readdir",
+          "fromId": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1/method:readdir@1",
+          "qualifier": "rest"
+        },
+        {
+          "name": "startsWith",
+          "line": 61,
+          "from": "readdir",
+          "fromId": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1/method:readdir@1",
+          "qualifier": "rest"
+        },
+        {
+          "name": "set",
+          "line": 62,
+          "from": "readdir",
+          "fromId": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1/method:readdir@1",
+          "qualifier": "seen"
+        },
+        {
+          "name": "keys",
+          "line": 64,
+          "from": "readdir",
+          "fromId": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1/method:readdir@1",
+          "qualifier": "files"
+        },
+        {
+          "name": "startsWith",
+          "line": 65,
+          "from": "readdir",
+          "fromId": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1/method:readdir@1",
+          "qualifier": "file"
+        },
+        {
+          "name": "slice",
+          "line": 66,
+          "from": "readdir",
+          "fromId": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1/method:readdir@1",
+          "qualifier": "file"
+        },
+        {
+          "name": "includes",
+          "line": 67,
+          "from": "readdir",
+          "fromId": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1/method:readdir@1",
+          "qualifier": "rest"
+        },
+        {
+          "name": "startsWith",
+          "line": 67,
+          "from": "readdir",
+          "fromId": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1/method:readdir@1",
+          "qualifier": "rest"
+        },
+        {
+          "name": "set",
+          "line": 68,
+          "from": "readdir",
+          "fromId": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1/method:readdir@1",
+          "qualifier": "seen"
+        },
+        {
+          "name": "entries",
+          "line": 70,
+          "from": "readdir",
+          "fromId": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1/method:readdir@1",
+          "qualifier": "seen"
+        },
+        {
+          "name": "sort",
+          "line": 71,
+          "from": "readdir",
+          "fromId": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1/method:readdir@1",
+          "qualifier": "[...seen.entries()]"
+        },
+        {
+          "name": "map",
+          "line": 72,
+          "from": "readdir",
+          "fromId": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1/method:readdir@1",
+          "qualifier": "[...seen.entries()] .sort((a, b) => (a[0] < b[0] ? -1 : 1))"
+        },
+        {
+          "name": "abs",
+          "line": 80,
+          "from": "lstat",
+          "fromId": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1/method:lstat@1",
+          "qualifier": null
+        },
+        {
+          "name": "get",
+          "line": 81,
+          "from": "lstat",
+          "fromId": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1/method:lstat@1",
+          "qualifier": "files"
+        },
+        {
+          "name": "Error",
+          "line": 83,
+          "from": "lstat",
+          "fromId": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1/method:lstat@1",
+          "qualifier": null
+        },
+        {
+          "name": "abs",
+          "line": 91,
+          "from": "readFile",
+          "fromId": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1/method:readFile@1",
+          "qualifier": null
+        },
+        {
+          "name": "get",
+          "line": 91,
+          "from": "readFile",
+          "fromId": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1/method:readFile@1",
+          "qualifier": "files"
+        },
+        {
+          "name": "Error",
+          "line": 92,
+          "from": "readFile",
+          "fromId": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1/method:readFile@1",
+          "qualifier": null
+        },
+        {
+          "name": "abs",
+          "line": 97,
+          "from": "writeFile",
+          "fromId": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1/method:writeFile@1",
+          "qualifier": null
+        },
+        {
+          "name": "now",
+          "line": 98,
+          "from": "writeFile",
+          "fromId": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1/method:writeFile@1",
+          "qualifier": "Date"
+        },
+        {
+          "name": "set",
+          "line": 98,
+          "from": "writeFile",
+          "fromId": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1/method:writeFile@1",
+          "qualifier": "files"
+        },
+        {
+          "name": "String",
+          "line": 98,
+          "from": "writeFile",
+          "fromId": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1/method:writeFile@1",
+          "qualifier": null
+        },
+        {
+          "name": "split",
+          "line": 99,
+          "from": "writeFile",
+          "fromId": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1/method:writeFile@1",
+          "qualifier": "p"
+        },
+        {
+          "name": "add",
+          "line": 100,
+          "from": "writeFile",
+          "fromId": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1/method:writeFile@1",
+          "qualifier": "dirs"
+        },
+        {
+          "name": "join",
+          "line": 100,
+          "from": "writeFile",
+          "fromId": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1/method:writeFile@1",
+          "qualifier": "parts.slice(0, i)"
+        },
+        {
+          "name": "slice",
+          "line": 100,
+          "from": "writeFile",
+          "fromId": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1/method:writeFile@1",
+          "qualifier": "parts"
+        },
+        {
+          "name": "abs",
+          "line": 103,
+          "from": "mkdir",
+          "fromId": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1/method:mkdir@1",
+          "qualifier": null
+        },
+        {
+          "name": "push",
+          "line": 103,
+          "from": "mkdir",
+          "fromId": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1/method:mkdir@1",
+          "qualifier": "calls.mkdir"
+        },
+        {
+          "name": "abs",
+          "line": 104,
+          "from": "mkdir",
+          "fromId": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1/method:mkdir@1",
+          "qualifier": null
+        },
+        {
+          "name": "split",
+          "line": 105,
+          "from": "mkdir",
+          "fromId": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1/method:mkdir@1",
+          "qualifier": "p"
+        },
+        {
+          "name": "add",
+          "line": 106,
+          "from": "mkdir",
+          "fromId": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1/method:mkdir@1",
+          "qualifier": "dirs"
+        },
+        {
+          "name": "join",
+          "line": 106,
+          "from": "mkdir",
+          "fromId": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1/method:mkdir@1",
+          "qualifier": "parts.slice(0, i)"
+        },
+        {
+          "name": "slice",
+          "line": 106,
+          "from": "mkdir",
+          "fromId": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1/method:mkdir@1",
+          "qualifier": "parts"
+        },
+        {
+          "name": "abs",
+          "line": 109,
+          "from": "rename",
+          "fromId": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1/method:rename@1",
+          "qualifier": null
+        },
+        {
+          "name": "get",
+          "line": 109,
+          "from": "rename",
+          "fromId": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1/method:rename@1",
+          "qualifier": "files"
+        },
+        {
+          "name": "Error",
+          "line": 110,
+          "from": "rename",
+          "fromId": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1/method:rename@1",
+          "qualifier": null
+        },
+        {
+          "name": "abs",
+          "line": 111,
+          "from": "rename",
+          "fromId": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1/method:rename@1",
+          "qualifier": null
+        },
+        {
+          "name": "delete",
+          "line": 111,
+          "from": "rename",
+          "fromId": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1/method:rename@1",
+          "qualifier": "files"
+        },
+        {
+          "name": "abs",
+          "line": 112,
+          "from": "rename",
+          "fromId": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1/method:rename@1",
+          "qualifier": null
+        },
+        {
+          "name": "set",
+          "line": 112,
+          "from": "rename",
+          "fromId": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1/method:rename@1",
+          "qualifier": "files"
+        },
+        {
+          "name": "abs",
+          "line": 113,
+          "from": "rename",
+          "fromId": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1/method:rename@1",
+          "qualifier": null
+        },
+        {
+          "name": "push",
+          "line": 113,
+          "from": "rename",
+          "fromId": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1/method:rename@1",
+          "qualifier": "calls.renames"
+        },
+        {
+          "name": "get",
+          "line": 117,
+          "from": "contentOf",
+          "fromId": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1/method:contentOf@1",
+          "qualifier": "files"
+        },
+        {
+          "name": "toPosix",
+          "line": 117,
+          "from": "contentOf",
+          "fromId": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1/method:contentOf@1",
+          "qualifier": null
+        },
+        {
+          "name": "toPosix",
+          "line": 121,
+          "from": "touch",
+          "fromId": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1/method:touch@1",
+          "qualifier": null
+        },
+        {
+          "name": "get",
+          "line": 122,
+          "from": "touch",
+          "fromId": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1/method:touch@1",
+          "qualifier": "files"
+        },
+        {
+          "name": "now",
+          "line": 125,
+          "from": "touch",
+          "fromId": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1/method:touch@1",
+          "qualifier": "Date"
+        },
+        {
+          "name": "set",
+          "line": 125,
+          "from": "touch",
+          "fromId": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1/method:touch@1",
+          "qualifier": "files"
+        },
+        {
+          "name": "split",
+          "line": 126,
+          "from": "touch",
+          "fromId": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1/method:touch@1",
+          "qualifier": "p"
+        },
+        {
+          "name": "add",
+          "line": 127,
+          "from": "touch",
+          "fromId": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1/method:touch@1",
+          "qualifier": "dirs"
+        },
+        {
+          "name": "join",
+          "line": 127,
+          "from": "touch",
+          "fromId": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1/method:touch@1",
+          "qualifier": "parts.slice(0, i)"
+        },
+        {
+          "name": "slice",
+          "line": 127,
+          "from": "touch",
+          "fromId": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1/method:touch@1",
+          "qualifier": "parts"
+        },
+        {
+          "name": "delete",
+          "line": 135,
+          "from": "remove",
+          "fromId": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1/method:remove@1",
+          "qualifier": "files"
+        },
+        {
+          "name": "toPosix",
+          "line": 135,
+          "from": "remove",
+          "fromId": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1/method:remove@1",
+          "qualifier": null
+        },
+        {
+          "name": "join",
+          "line": 137,
+          "from": "",
+          "fromId": "sym:v1:tests%2Fhelpers%2Ffake-fs.mjs#function:createFakeFs@1",
+          "qualifier": "path.posix"
+        }
+      ],
+      "diagnostic": {
+        "status": "parsed",
+        "errorCount": 0,
+        "missingCount": 0,
+        "issues": []
+      }
+    },
+    {
+      "path": "tests/inject.test.mjs",
+      "lang": "javascript",
+      "mtimeMs": 1796047428981.2874,
+      "symbols": [
+        {
+          "name": "HOME",
+          "kind": "variable",
+          "line": 11,
+          "endLine": 11,
+          "exported": false,
+          "signature": "HOME",
+          "file": "tests/inject.test.mjs",
+          "id": "sym:v1:tests%2Finject.test.mjs#owner:HOME@1",
+          "scope": [],
+          "ordinal": 1
+        },
+        {
+          "name": "host",
+          "kind": "function",
+          "line": 14,
+          "endLine": 58,
+          "exported": false,
+          "signature": "host(fs, { config } = {})",
+          "file": "tests/inject.test.mjs",
+          "id": "sym:v1:tests%2Finject.test.mjs#function:host@1",
+          "scope": [],
+          "ordinal": 1
+        },
+        {
+          "name": "get",
+          "kind": "method",
+          "line": 20,
+          "endLine": 44,
+          "exported": false,
+          "signature": "get(sessionId)",
+          "file": "tests/inject.test.mjs",
+          "id": "sym:v1:tests%2Finject.test.mjs#function:host@1/method:get@1",
+          "scope": [
+            {
+              "kind": "function",
+              "name": "host",
+              "ordinal": 1
+            }
+          ],
+          "ordinal": 1
+        },
+        {
+          "name": "inject",
+          "kind": "method",
+          "line": 26,
+          "endLine": 30,
+          "exported": false,
+          "signature": "inject(message)",
+          "file": "tests/inject.test.mjs",
+          "id": "sym:v1:tests%2Finject.test.mjs#function:host@1/method:get@1/method:inject@1",
+          "scope": [
+            {
+              "kind": "function",
+              "name": "host",
+              "ordinal": 1
+            },
+            {
+              "kind": "method",
+              "name": "get",
+              "ordinal": 1
+            }
+          ],
+          "ordinal": 1
+        },
+        {
+          "name": "followup",
+          "kind": "method",
+          "line": 31,
+          "endLine": 35,
+          "exported": false,
+          "signature": "followup(message)",
+          "file": "tests/inject.test.mjs",
+          "id": "sym:v1:tests%2Finject.test.mjs#function:host@1/method:get@1/method:followup@1",
+          "scope": [
+            {
+              "kind": "function",
+              "name": "host",
+              "ordinal": 1
+            },
+            {
+              "kind": "method",
+              "name": "get",
+              "ordinal": 1
+            }
+          ],
+          "ordinal": 1
+        },
+        {
+          "name": "steer",
+          "kind": "method",
+          "line": 36,
+          "endLine": 40,
+          "exported": false,
+          "signature": "steer(message)",
+          "file": "tests/inject.test.mjs",
+          "id": "sym:v1:tests%2Finject.test.mjs#function:host@1/method:get@1/method:steer@1",
+          "scope": [
+            {
+              "kind": "function",
+              "name": "host",
+              "ordinal": 1
+            },
+            {
+              "kind": "method",
+              "name": "get",
+              "ordinal": 1
+            }
+          ],
+          "ordinal": 1
+        },
+        {
+          "name": "on",
+          "kind": "method",
+          "line": 47,
+          "endLine": 50,
+          "exported": false,
+          "signature": "on(event, handler)",
+          "file": "tests/inject.test.mjs",
+          "id": "sym:v1:tests%2Finject.test.mjs#function:host@1/method:on@1",
+          "scope": [
+            {
+              "kind": "function",
+              "name": "host",
+              "ordinal": 1
+            }
+          ],
+          "ordinal": 1
+        },
+        {
+          "name": "get",
+          "kind": "method",
+          "line": 51,
+          "endLine": 53,
+          "exported": false,
+          "signature": "get(service)",
+          "file": "tests/inject.test.mjs",
+          "id": "sym:v1:tests%2Finject.test.mjs#function:host@1/method:get@2",
+          "scope": [
+            {
+              "kind": "function",
+              "name": "host",
+              "ordinal": 1
+            }
+          ],
+          "ordinal": 2
+        },
+        {
+          "name": "effect",
+          "kind": "method",
+          "line": 54,
+          "endLine": 54,
+          "exported": false,
+          "signature": "effect()",
+          "file": "tests/inject.test.mjs",
+          "id": "sym:v1:tests%2Finject.test.mjs#function:host@1/method:effect@1",
+          "scope": [
+            {
+              "kind": "function",
+              "name": "host",
+              "ordinal": 1
+            }
+          ],
+          "ordinal": 1
+        }
+      ],
+      "imports": [
+        "node:test",
+        "node:assert/strict",
+        "./helpers/fake-fs.mjs",
+        "../src/hooks.js",
+        "../src/config.js",
+        "../src/render.js"
+      ],
+      "importDetails": [
+        {
+          "specifier": "node:test",
+          "line": 4,
+          "kind": "import",
+          "bindings": [
+            {
+              "imported": "default",
+              "local": "test",
+              "kind": "default"
+            }
+          ]
+        },
+        {
+          "specifier": "node:assert/strict",
+          "line": 5,
+          "kind": "import",
+          "bindings": [
+            {
+              "imported": "default",
+              "local": "assert",
+              "kind": "default"
+            }
+          ]
+        },
+        {
+          "specifier": "./helpers/fake-fs.mjs",
+          "line": 6,
+          "kind": "import",
+          "bindings": [
+            {
+              "imported": "createFakeFs",
+              "local": "createFakeFs",
+              "kind": "named"
+            }
+          ]
+        },
+        {
+          "specifier": "../src/hooks.js",
+          "line": 7,
+          "kind": "import",
+          "bindings": [
+            {
+              "imported": "createSnapshotHooks",
+              "local": "createSnapshotHooks",
+              "kind": "named"
+            }
+          ]
+        },
+        {
+          "specifier": "../src/config.js",
+          "line": 8,
+          "kind": "import",
+          "bindings": [
+            {
+              "imported": "resolveConfig",
+              "local": "resolveConfig",
+              "kind": "named"
+            }
+          ]
+        },
+        {
+          "specifier": "../src/render.js",
+          "line": 9,
+          "kind": "import",
+          "bindings": [
+            {
+              "imported": "renderContext",
+              "local": "renderContext",
+              "kind": "named"
+            }
+          ]
+        }
+      ],
+      "calls": [
+        {
+          "name": "Map",
+          "line": 18,
+          "from": "host",
+          "fromId": "sym:v1:tests%2Finject.test.mjs#function:host@1",
+          "qualifier": null
+        },
+        {
+          "name": "get",
+          "line": 21,
+          "from": "get",
+          "fromId": "sym:v1:tests%2Finject.test.mjs#function:host@1/method:get@1",
+          "qualifier": "agentCache"
+        },
+        {
+          "name": "has",
+          "line": 21,
+          "from": "get",
+          "fromId": "sym:v1:tests%2Finject.test.mjs#function:host@1/method:get@1",
+          "qualifier": "agentCache"
+        },
+        {
+          "name": "push",
+          "line": 27,
+          "from": "inject",
+          "fromId": "sym:v1:tests%2Finject.test.mjs#function:host@1/method:get@1/method:inject@1",
+          "qualifier": "this.calls"
+        },
+        {
+          "name": "push",
+          "line": 28,
+          "from": "inject",
+          "fromId": "sym:v1:tests%2Finject.test.mjs#function:host@1/method:get@1/method:inject@1",
+          "qualifier": "order"
+        },
+        {
+          "name": "push",
+          "line": 29,
+          "from": "inject",
+          "fromId": "sym:v1:tests%2Finject.test.mjs#function:host@1/method:get@1/method:inject@1",
+          "qualifier": "inbox"
+        },
+        {
+          "name": "push",
+          "line": 32,
+          "from": "followup",
+          "fromId": "sym:v1:tests%2Finject.test.mjs#function:host@1/method:get@1/method:followup@1",
+          "qualifier": "this.calls"
+        },
+        {
+          "name": "push",
+          "line": 33,
+          "from": "followup",
+          "fromId": "sym:v1:tests%2Finject.test.mjs#function:host@1/method:get@1/method:followup@1",
+          "qualifier": "order"
+        },
+        {
+          "name": "push",
+          "line": 34,
+          "from": "followup",
+          "fromId": "sym:v1:tests%2Finject.test.mjs#function:host@1/method:get@1/method:followup@1",
+          "qualifier": "inbox"
+        },
+        {
+          "name": "push",
+          "line": 37,
+          "from": "steer",
+          "fromId": "sym:v1:tests%2Finject.test.mjs#function:host@1/method:get@1/method:steer@1",
+          "qualifier": "this.calls"
+        },
+        {
+          "name": "push",
+          "line": 38,
+          "from": "steer",
+          "fromId": "sym:v1:tests%2Finject.test.mjs#function:host@1/method:get@1/method:steer@1",
+          "qualifier": "order"
+        },
+        {
+          "name": "push",
+          "line": 39,
+          "from": "steer",
+          "fromId": "sym:v1:tests%2Finject.test.mjs#function:host@1/method:get@1/method:steer@1",
+          "qualifier": "inbox"
+        },
+        {
+          "name": "set",
+          "line": 42,
+          "from": "get",
+          "fromId": "sym:v1:tests%2Finject.test.mjs#function:host@1/method:get@1",
+          "qualifier": "agentCache"
+        },
+        {
+          "name": "push",
+          "line": 48,
+          "from": "on",
+          "fromId": "sym:v1:tests%2Finject.test.mjs#function:host@1/method:on@1",
+          "qualifier": "order"
+        },
+        {
+          "name": "push",
+          "line": 49,
+          "from": "",
+          "fromId": "sym:v1:tests%2Finject.test.mjs#function:host@1/method:on@1",
+          "qualifier": "order"
+        },
+        {
+          "name": "createSnapshotHooks",
+          "line": 56,
+          "from": "host",
+          "fromId": "sym:v1:tests%2Finject.test.mjs#function:host@1",
+          "qualifier": null
+        },
+        {
+          "name": "resolveConfig",
+          "line": 56,
+          "from": "host",
+          "fromId": "sym:v1:tests%2Finject.test.mjs#function:host@1",
+          "qualifier": null
+        },
+        {
+          "name": "test",
+          "line": 60,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "createFakeFs",
+          "line": 61,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "host",
+          "line": 62,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "handleSessionEvent",
+          "line": 64,
+          "from": "",
+          "fromId": null,
+          "qualifier": "h.hooks"
+        },
+        {
+          "name": "equal",
+          "line": 65,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "touch",
+          "line": 67,
+          "from": "",
+          "fromId": null,
+          "qualifier": "fs"
+        },
+        {
+          "name": "handleSessionEvent",
+          "line": 68,
+          "from": "",
+          "fromId": null,
+          "qualifier": "h.hooks"
+        },
+        {
+          "name": "equal",
+          "line": 70,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "match",
+          "line": 72,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "match",
+          "line": 73,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "equal",
+          "line": 74,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "equal",
+          "line": 75,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "test",
+          "line": 78,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "createFakeFs",
+          "line": 79,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "host",
+          "line": 80,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "handleSessionEvent",
+          "line": 81,
+          "from": "",
+          "fromId": null,
+          "qualifier": "h.hooks"
+        },
+        {
+          "name": "handleSessionEvent",
+          "line": 82,
+          "from": "",
+          "fromId": null,
+          "qualifier": "h.hooks"
+        },
+        {
+          "name": "equal",
+          "line": 83,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "test",
+          "line": 86,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "createFakeFs",
+          "line": 87,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "host",
+          "line": 88,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "handleSessionEvent",
+          "line": 89,
+          "from": "",
+          "fromId": null,
+          "qualifier": "h.hooks"
+        },
+        {
+          "name": "equal",
+          "line": 90,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "test",
+          "line": 93,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "createFakeFs",
+          "line": 94,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "host",
+          "line": 95,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "handleSessionEvent",
+          "line": 96,
+          "from": "",
+          "fromId": null,
+          "qualifier": "h.hooks"
+        },
+        {
+          "name": "remove",
+          "line": 97,
+          "from": "",
+          "fromId": null,
+          "qualifier": "fs"
+        },
+        {
+          "name": "touch",
+          "line": 98,
+          "from": "",
+          "fromId": null,
+          "qualifier": "fs"
+        },
+        {
+          "name": "push",
+          "line": 101,
+          "from": "",
+          "fromId": null,
+          "qualifier": "h.order"
+        },
+        {
+          "name": "handleSessionEvent",
+          "line": 102,
+          "from": "",
+          "fromId": null,
+          "qualifier": "h.hooks"
+        },
+        {
+          "name": "equal",
+          "line": 104,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "indexOf",
+          "line": 105,
+          "from": "",
+          "fromId": null,
+          "qualifier": "h.order"
+        },
+        {
+          "name": "indexOf",
+          "line": 106,
+          "from": "",
+          "fromId": null,
+          "qualifier": "h.order"
+        },
+        {
+          "name": "ok",
+          "line": 107,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "ok",
+          "line": 108,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "match",
+          "line": 111,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "match",
+          "line": 112,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "test",
+          "line": 115,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "createFakeFs",
+          "line": 116,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "host",
+          "line": 117,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "handleSessionEvent",
+          "line": 118,
+          "from": "",
+          "fromId": null,
+          "qualifier": "h.hooks"
+        },
+        {
+          "name": "touch",
+          "line": 119,
+          "from": "",
+          "fromId": null,
+          "qualifier": "fs"
+        },
+        {
+          "name": "handleSessionEvent",
+          "line": 120,
+          "from": "",
+          "fromId": null,
+          "qualifier": "h.hooks"
+        },
+        {
+          "name": "equal",
+          "line": 121,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "test",
+          "line": 124,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "createFakeFs",
+          "line": 125,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "host",
+          "line": 126,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "handleSessionEvent",
+          "line": 127,
+          "from": "",
+          "fromId": null,
+          "qualifier": "h.hooks"
+        },
+        {
+          "name": "touch",
+          "line": 128,
+          "from": "",
+          "fromId": null,
+          "qualifier": "fs"
+        },
+        {
+          "name": "handleSessionEvent",
+          "line": 129,
+          "from": "",
+          "fromId": null,
+          "qualifier": "h.hooks"
+        },
+        {
+          "name": "equal",
+          "line": 130,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "match",
+          "line": 131,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "test",
+          "line": 134,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "equal",
+          "line": 135,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "renderContext",
+          "line": 135,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "test",
+          "line": 137,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "createFakeFs",
+          "line": 138,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "host",
+          "line": 139,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "handleSessionEvent",
+          "line": 140,
+          "from": "",
+          "fromId": null,
+          "qualifier": "h.hooks"
+        },
+        {
+          "name": "touch",
+          "line": 141,
+          "from": "",
+          "fromId": null,
+          "qualifier": "fs"
+        },
+        {
+          "name": "handleSessionEvent",
+          "line": 142,
+          "from": "",
+          "fromId": null,
+          "qualifier": "h.hooks"
+        },
+        {
+          "name": "equal",
+          "line": 144,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "get",
+          "line": 145,
+          "from": "",
+          "fromId": null,
+          "qualifier": "h.ctx"
+        },
+        {
+          "name": "deepEqual",
+          "line": 146,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "equal",
+          "line": 147,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "equal",
+          "line": 148,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "ok",
+          "line": 149,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "String",
+          "line": 149,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        }
+      ],
+      "diagnostic": {
+        "status": "parsed",
+        "errorCount": 0,
+        "missingCount": 0,
+        "issues": []
+      }
+    },
+    {
+      "path": "tests/no-guard.test.mjs",
+      "lang": "javascript",
+      "mtimeMs": 1796047429102.0237,
+      "symbols": [
+        {
+          "name": "recordingCtx",
+          "kind": "function",
+          "line": 11,
+          "endLine": 34,
+          "exported": false,
+          "signature": "recordingCtx()",
+          "file": "tests/no-guard.test.mjs",
+          "id": "sym:v1:tests%2Fno-guard.test.mjs#function:recordingCtx@1",
+          "scope": [],
+          "ordinal": 1
+        },
+        {
+          "name": "get",
+          "kind": "method",
+          "line": 14,
+          "endLine": 19,
+          "exported": false,
+          "signature": "get(_target, key)",
+          "file": "tests/no-guard.test.mjs",
+          "id": "sym:v1:tests%2Fno-guard.test.mjs#function:recordingCtx@1/method:get@1",
+          "scope": [
+            {
+              "kind": "function",
+              "name": "recordingCtx",
+              "ordinal": 1
+            }
+          ],
+          "ordinal": 1
+        },
+        {
+          "name": "on",
+          "kind": "method",
+          "line": 23,
+          "endLine": 26,
+          "exported": false,
+          "signature": "on(event)",
+          "file": "tests/no-guard.test.mjs",
+          "id": "sym:v1:tests%2Fno-guard.test.mjs#function:recordingCtx@1/method:on@1",
+          "scope": [
+            {
+              "kind": "function",
+              "name": "recordingCtx",
+              "ordinal": 1
+            }
+          ],
+          "ordinal": 1
+        },
+        {
+          "name": "get",
+          "kind": "method",
+          "line": 27,
+          "endLine": 30,
+          "exported": false,
+          "signature": "get(service)",
+          "file": "tests/no-guard.test.mjs",
+          "id": "sym:v1:tests%2Fno-guard.test.mjs#function:recordingCtx@1/method:get@2",
+          "scope": [
+            {
+              "kind": "function",
+              "name": "recordingCtx",
+              "ordinal": 1
+            }
+          ],
+          "ordinal": 2
+        },
+        {
+          "name": "effect",
+          "kind": "method",
+          "line": 31,
+          "endLine": 31,
+          "exported": false,
+          "signature": "effect()",
+          "file": "tests/no-guard.test.mjs",
+          "id": "sym:v1:tests%2Fno-guard.test.mjs#function:recordingCtx@1/method:effect@1",
+          "scope": [
+            {
+              "kind": "function",
+              "name": "recordingCtx",
+              "ordinal": 1
+            }
+          ],
+          "ordinal": 1
+        }
+      ],
+      "imports": [
+        "node:test",
+        "node:assert/strict",
+        "node:fs/promises",
+        "node:path",
+        "../src/index.js"
+      ],
+      "importDetails": [
+        {
+          "specifier": "node:test",
+          "line": 4,
+          "kind": "import",
+          "bindings": [
+            {
+              "imported": "default",
+              "local": "test",
+              "kind": "default"
+            }
+          ]
+        },
+        {
+          "specifier": "node:assert/strict",
+          "line": 5,
+          "kind": "import",
+          "bindings": [
+            {
+              "imported": "default",
+              "local": "assert",
+              "kind": "default"
+            }
+          ]
+        },
+        {
+          "specifier": "node:fs/promises",
+          "line": 6,
+          "kind": "import",
+          "bindings": [
+            {
+              "imported": "readFile",
+              "local": "readFile",
+              "kind": "named"
+            },
+            {
+              "imported": "readdir",
+              "local": "readdir",
+              "kind": "named"
+            }
+          ]
+        },
+        {
+          "specifier": "node:path",
+          "line": 7,
+          "kind": "import",
+          "bindings": [
+            {
+              "imported": "default",
+              "local": "path",
+              "kind": "default"
+            }
+          ]
+        },
+        {
+          "specifier": "../src/index.js",
+          "line": 8,
+          "kind": "import",
+          "bindings": [
+            {
+              "imported": "apply",
+              "local": "apply",
+              "kind": "named"
+            }
+          ]
+        }
+      ],
+      "calls": [
+        {
+          "name": "Proxy",
+          "line": 13,
+          "from": "recordingCtx",
+          "fromId": "sym:v1:tests%2Fno-guard.test.mjs#function:recordingCtx@1",
+          "qualifier": null
+        },
+        {
+          "name": "push",
+          "line": 15,
+          "from": "get",
+          "fromId": "sym:v1:tests%2Fno-guard.test.mjs#function:recordingCtx@1/method:get@1",
+          "qualifier": "touched"
+        },
+        {
+          "name": "String",
+          "line": 15,
+          "from": "get",
+          "fromId": "sym:v1:tests%2Fno-guard.test.mjs#function:recordingCtx@1/method:get@1",
+          "qualifier": null
+        },
+        {
+          "name": "push",
+          "line": 17,
+          "from": "",
+          "fromId": "sym:v1:tests%2Fno-guard.test.mjs#function:recordingCtx@1/method:get@1",
+          "qualifier": "touched"
+        },
+        {
+          "name": "String",
+          "line": 17,
+          "from": "",
+          "fromId": "sym:v1:tests%2Fno-guard.test.mjs#function:recordingCtx@1/method:get@1",
+          "qualifier": null
+        },
+        {
+          "name": "push",
+          "line": 24,
+          "from": "on",
+          "fromId": "sym:v1:tests%2Fno-guard.test.mjs#function:recordingCtx@1/method:on@1",
+          "qualifier": "touched"
+        },
+        {
+          "name": "push",
+          "line": 28,
+          "from": "get",
+          "fromId": "sym:v1:tests%2Fno-guard.test.mjs#function:recordingCtx@1/method:get@2",
+          "qualifier": "touched"
+        },
+        {
+          "name": "test",
+          "line": 36,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "recordingCtx",
+          "line": 37,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "apply",
+          "line": 38,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "filter",
+          "line": 39,
+          "from": "",
+          "fromId": null,
+          "qualifier": "touched"
+        },
+        {
+          "name": "startsWith",
+          "line": 39,
+          "from": "",
+          "fromId": null,
+          "qualifier": "entry"
+        },
+        {
+          "name": "deepEqual",
+          "line": 40,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "includes",
+          "line": 41,
+          "from": "",
+          "fromId": null,
+          "qualifier": "touched"
+        },
+        {
+          "name": "ok",
+          "line": 41,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "test",
+          "line": 44,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "cwd",
+          "line": 45,
+          "from": "",
+          "fromId": null,
+          "qualifier": "process"
+        },
+        {
+          "name": "join",
+          "line": 45,
+          "from": "",
+          "fromId": null,
+          "qualifier": "path"
+        },
+        {
+          "name": "endsWith",
+          "line": 46,
+          "from": "",
+          "fromId": null,
+          "qualifier": "entry"
+        },
+        {
+          "name": "filter",
+          "line": 46,
+          "from": "",
+          "fromId": null,
+          "qualifier": "(await readdir(dir))"
+        },
+        {
+          "name": "readdir",
+          "line": 46,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "ok",
+          "line": 47,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "join",
+          "line": 50,
+          "from": "",
+          "fromId": null,
+          "qualifier": "path"
+        },
+        {
+          "name": "readFile",
+          "line": 50,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "ok",
+          "line": 52,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "test",
+          "line": 52,
+          "from": "",
+          "fromId": null,
+          "qualifier": "pattern"
+        },
+        {
+          "name": "test",
+          "line": 57,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "deepEqual",
+          "line": 59,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "equal",
+          "line": 60,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "equal",
+          "line": 61,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        }
+      ],
+      "diagnostic": {
+        "status": "parsed",
+        "errorCount": 0,
+        "missingCount": 0,
+        "issues": []
+      }
+    },
+    {
+      "path": "tests/session.test.mjs",
+      "lang": "javascript",
+      "mtimeMs": 1796047429068.861,
+      "symbols": [
+        {
+          "name": "HOME",
+          "kind": "variable",
+          "line": 11,
+          "endLine": 11,
+          "exported": false,
+          "signature": "HOME",
+          "file": "tests/session.test.mjs",
+          "id": "sym:v1:tests%2Fsession.test.mjs#owner:HOME@1",
+          "scope": [],
+          "ordinal": 1
+        },
+        {
+          "name": "STORAGE",
+          "kind": "variable",
+          "line": 12,
+          "endLine": 12,
+          "exported": false,
+          "signature": "STORAGE",
+          "file": "tests/session.test.mjs",
+          "id": "sym:v1:tests%2Fsession.test.mjs#owner:STORAGE@1",
+          "scope": [],
+          "ordinal": 1
+        },
+        {
+          "name": "snapOf",
+          "kind": "function",
+          "line": 14,
+          "endLine": 16,
+          "exported": false,
+          "signature": "snapOf(fs, cwd = '/work')",
+          "file": "tests/session.test.mjs",
+          "id": "sym:v1:tests%2Fsession.test.mjs#function:snapOf@1",
+          "scope": [],
+          "ordinal": 1
+        }
+      ],
+      "imports": [
+        "node:test",
+        "node:assert/strict",
+        "./helpers/fake-fs.mjs",
+        "../src/state.js",
+        "../src/scan.js",
+        "../src/diff.js"
+      ],
+      "importDetails": [
+        {
+          "specifier": "node:test",
+          "line": 4,
+          "kind": "import",
+          "bindings": [
+            {
+              "imported": "default",
+              "local": "test",
+              "kind": "default"
+            }
+          ]
+        },
+        {
+          "specifier": "node:assert/strict",
+          "line": 5,
+          "kind": "import",
+          "bindings": [
+            {
+              "imported": "default",
+              "local": "assert",
+              "kind": "default"
+            }
+          ]
+        },
+        {
+          "specifier": "./helpers/fake-fs.mjs",
+          "line": 6,
+          "kind": "import",
+          "bindings": [
+            {
+              "imported": "createFakeFs",
+              "local": "createFakeFs",
+              "kind": "named"
+            }
+          ]
+        },
+        {
+          "specifier": "../src/state.js",
+          "line": 7,
+          "kind": "import",
+          "bindings": [
+            {
+              "imported": "createStateStore",
+              "local": "createStateStore",
+              "kind": "named"
+            }
+          ]
+        },
+        {
+          "specifier": "../src/scan.js",
+          "line": 8,
+          "kind": "import",
+          "bindings": [
+            {
+              "imported": "scanTree",
+              "local": "scanTree",
+              "kind": "named"
+            }
+          ]
+        },
+        {
+          "specifier": "../src/diff.js",
+          "line": 9,
+          "kind": "import",
+          "bindings": [
+            {
+              "imported": "diffSnapshots",
+              "local": "diffSnapshots",
+              "kind": "named"
+            }
+          ]
+        }
+      ],
+      "calls": [
+        {
+          "name": "scanTree",
+          "line": 15,
+          "from": "snapOf",
+          "fromId": "sym:v1:tests%2Fsession.test.mjs#function:snapOf@1",
+          "qualifier": null
+        },
+        {
+          "name": "test",
+          "line": 18,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "createFakeFs",
+          "line": 19,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "createStateStore",
+          "line": 20,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "save",
+          "line": 21,
+          "from": "",
+          "fromId": null,
+          "qualifier": "store"
+        },
+        {
+          "name": "snapOf",
+          "line": 21,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "touch",
+          "line": 22,
+          "from": "",
+          "fromId": null,
+          "qualifier": "fs"
+        },
+        {
+          "name": "save",
+          "line": 23,
+          "from": "",
+          "fromId": null,
+          "qualifier": "store"
+        },
+        {
+          "name": "snapOf",
+          "line": 23,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "endsWith",
+          "line": 25,
+          "from": "",
+          "fromId": null,
+          "qualifier": "p"
+        },
+        {
+          "name": "filter",
+          "line": 25,
+          "from": "",
+          "fromId": null,
+          "qualifier": "[...fs.files.keys()]"
+        },
+        {
+          "name": "keys",
+          "line": 25,
+          "from": "",
+          "fromId": null,
+          "qualifier": "fs.files"
+        },
+        {
+          "name": "sort",
+          "line": 25,
+          "from": "",
+          "fromId": null,
+          "qualifier": "[...fs.files.keys()].filter(p => p.endsWith('.json'))"
+        },
+        {
+          "name": "equal",
+          "line": 26,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "join",
+          "line": 26,
+          "from": "",
+          "fromId": null,
+          "qualifier": "files"
+        },
+        {
+          "name": "fileOf",
+          "line": 27,
+          "from": "",
+          "fromId": null,
+          "qualifier": "store"
+        },
+        {
+          "name": "notEqual",
+          "line": 27,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "test",
+          "line": 30,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "createFakeFs",
+          "line": 31,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "createStateStore",
+          "line": 32,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "snapOf",
+          "line": 33,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "save",
+          "line": 34,
+          "from": "",
+          "fromId": null,
+          "qualifier": "before"
+        },
+        {
+          "name": "createStateStore",
+          "line": 37,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "cachedCount",
+          "line": 38,
+          "from": "",
+          "fromId": null,
+          "qualifier": "after"
+        },
+        {
+          "name": "equal",
+          "line": 38,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "baselineFor",
+          "line": 39,
+          "from": "",
+          "fromId": null,
+          "qualifier": "after"
+        },
+        {
+          "name": "ok",
+          "line": 40,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "deepEqual",
+          "line": 41,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "touch",
+          "line": 43,
+          "from": "",
+          "fromId": null,
+          "qualifier": "fs"
+        },
+        {
+          "name": "diffSnapshots",
+          "line": 44,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "snapOf",
+          "line": 44,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "deepEqual",
+          "line": 45,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "test",
+          "line": 48,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "createFakeFs",
+          "line": 49,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "createStateStore",
+          "line": 50,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "save",
+          "line": 51,
+          "from": "",
+          "fromId": null,
+          "qualifier": "store"
+        },
+        {
+          "name": "snapOf",
+          "line": 51,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "baselineFor",
+          "line": 52,
+          "from": "",
+          "fromId": null,
+          "qualifier": "store"
+        },
+        {
+          "name": "ok",
+          "line": 52,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "baselineFor",
+          "line": 53,
+          "from": "",
+          "fromId": null,
+          "qualifier": "store"
+        },
+        {
+          "name": "equal",
+          "line": 53,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "test",
+          "line": 56,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "createFakeFs",
+          "line": 57,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "createStateStore",
+          "line": 58,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "baselineFor",
+          "line": 59,
+          "from": "",
+          "fromId": null,
+          "qualifier": "store"
+        },
+        {
+          "name": "equal",
+          "line": 59,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        }
+      ],
+      "diagnostic": {
+        "status": "parsed",
+        "errorCount": 0,
+        "missingCount": 0,
+        "issues": []
+      }
+    },
+    {
+      "path": "tests/snapshot.test.mjs",
+      "lang": "javascript",
+      "mtimeMs": 1796047428896.8845,
+      "symbols": [
+        {
+          "name": "CWD",
+          "kind": "variable",
+          "line": 11,
+          "endLine": 11,
+          "exported": false,
+          "signature": "CWD",
+          "file": "tests/snapshot.test.mjs",
+          "id": "sym:v1:tests%2Fsnapshot.test.mjs#owner:CWD@1",
+          "scope": [],
+          "ordinal": 1
+        },
+        {
+          "name": "IGNORE",
+          "kind": "variable",
+          "line": 12,
+          "endLine": 12,
+          "exported": false,
+          "signature": "IGNORE",
+          "file": "tests/snapshot.test.mjs",
+          "id": "sym:v1:tests%2Fsnapshot.test.mjs#owner:IGNORE@1",
+          "scope": [],
+          "ordinal": 1
+        },
+        {
+          "name": "tree",
+          "kind": "function",
+          "line": 14,
+          "endLine": 20,
+          "exported": false,
+          "signature": "tree()",
+          "file": "tests/snapshot.test.mjs",
+          "id": "sym:v1:tests%2Fsnapshot.test.mjs#function:tree@1",
+          "scope": [],
+          "ordinal": 1
+        }
+      ],
+      "imports": [
+        "node:test",
+        "node:assert/strict",
+        "node:path",
+        "./helpers/fake-fs.mjs",
+        "../src/scan.js",
+        "../src/store.js"
+      ],
+      "importDetails": [
+        {
+          "specifier": "node:test",
+          "line": 4,
+          "kind": "import",
+          "bindings": [
+            {
+              "imported": "default",
+              "local": "test",
+              "kind": "default"
+            }
+          ]
+        },
+        {
+          "specifier": "node:assert/strict",
+          "line": 5,
+          "kind": "import",
+          "bindings": [
+            {
+              "imported": "default",
+              "local": "assert",
+              "kind": "default"
+            }
+          ]
+        },
+        {
+          "specifier": "node:path",
+          "line": 6,
+          "kind": "import",
+          "bindings": [
+            {
+              "imported": "default",
+              "local": "path",
+              "kind": "default"
+            }
+          ]
+        },
+        {
+          "specifier": "./helpers/fake-fs.mjs",
+          "line": 7,
+          "kind": "import",
+          "bindings": [
+            {
+              "imported": "createFakeFs",
+              "local": "createFakeFs",
+              "kind": "named"
+            }
+          ]
+        },
+        {
+          "specifier": "../src/scan.js",
+          "line": 8,
+          "kind": "import",
+          "bindings": [
+            {
+              "imported": "scanTree",
+              "local": "scanTree",
+              "kind": "named"
+            }
+          ]
+        },
+        {
+          "specifier": "../src/store.js",
+          "line": 9,
+          "kind": "import",
+          "bindings": [
+            {
+              "imported": "snapshotPath",
+              "local": "snapshotPath",
+              "kind": "named"
+            },
+            {
+              "imported": "readSnapshot",
+              "local": "readSnapshot",
+              "kind": "named"
+            },
+            {
+              "imported": "writeSnapshot",
+              "local": "writeSnapshot",
+              "kind": "named"
+            },
+            {
+              "imported": "safeSessionFileName",
+              "local": "safeSessionFileName",
+              "kind": "named"
+            }
+          ]
+        }
+      ],
+      "calls": [
+        {
+          "name": "test",
+          "line": 22,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "createFakeFs",
+          "line": 23,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "tree",
+          "line": 23,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "scanTree",
+          "line": 24,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "deepEqual",
+          "line": 25,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "keys",
+          "line": 25,
+          "from": "",
+          "fromId": null,
+          "qualifier": "Object"
+        },
+        {
+          "name": "sort",
+          "line": 25,
+          "from": "",
+          "fromId": null,
+          "qualifier": "Object.keys(snap.files)"
+        },
+        {
+          "name": "deepEqual",
+          "line": 26,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "equal",
+          "line": 27,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "equal",
+          "line": 28,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "equal",
+          "line": 29,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "test",
+          "line": 32,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "createFakeFs",
+          "line": 33,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "tree",
+          "line": 33,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "scanTree",
+          "line": 34,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "equal",
+          "line": 35,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "equal",
+          "line": 36,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "ok",
+          "line": 37,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "test",
+          "line": 40,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "createFakeFs",
+          "line": 41,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "tree",
+          "line": 41,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "scanTree",
+          "line": 42,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "snapshotPath",
+          "line": 43,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "equal",
+          "line": 44,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "join",
+          "line": 44,
+          "from": "",
+          "fromId": null,
+          "qualifier": "path"
+        },
+        {
+          "name": "writeSnapshot",
+          "line": 46,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "equal",
+          "line": 47,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "ok",
+          "line": 48,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "readSnapshot",
+          "line": 50,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "deepEqual",
+          "line": 51,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "test",
+          "line": 54,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "createFakeFs",
+          "line": 55,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "equal",
+          "line": 56,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "readSnapshot",
+          "line": 56,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "writeFile",
+          "line": 57,
+          "from": "",
+          "fromId": null,
+          "qualifier": "fs"
+        },
+        {
+          "name": "equal",
+          "line": 58,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "readSnapshot",
+          "line": 58,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "test",
+          "line": 61,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "equal",
+          "line": 62,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "safeSessionFileName",
+          "line": 62,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "equal",
+          "line": 63,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "safeSessionFileName",
+          "line": 63,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        }
+      ],
+      "diagnostic": {
+        "status": "parsed",
+        "errorCount": 0,
+        "missingCount": 0,
+        "issues": []
+      }
+    }
+  ],
+  "excludedDirs": [
+    "node_modules",
+    ".git",
+    ".idea",
+    ".vscode",
+    "dist",
+    "build",
+    "out",
+    "coverage",
+    ".next",
+    ".nuxt",
+    ".cache",
+    "target",
+    "vendor",
+    ".dsh-code-index",
+    "generated",
+    "playground",
+    ".git"
+  ]
+}

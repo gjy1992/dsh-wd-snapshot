@@ -58,4 +58,3 @@ test('没有基线时返回 undefined，而不是抛错', async () => {
   const store = createStateStore({ homeDir: HOME, storageDir: STORAGE, fs });
   assert.equal(await store.baselineFor('fresh', '/work'), undefined);
 });
-// 基线标记：2026-11-30 触发客观检查重采（无逻辑变更）

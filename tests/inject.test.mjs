@@ -148,4 +148,3 @@ test('宿主侧时序：只走 inject（next-step 且不唤醒），绝不用会
   assert.equal(h.inbox[0].source.form, 'notice');
   assert.ok(String(h.inbox[0].source.summary).length <= 120, 'summary 受 120 字符上限约束');
 });
-// 基线标记：2026-11-30 触发客观检查重采（无逻辑变更）
