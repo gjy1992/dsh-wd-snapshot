@@ -5,6 +5,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { apply } from '../src/index.js';
 
 /** 替身宿主：任何对 tools 的访问/注册都会被记下来。 */
@@ -42,7 +43,9 @@ test('加载后没有触及 tools 注册表，也没有挂钩任何工具', () =
 });
 
 test('源码里没有工具拦截调用', async () => {
-  const dir = path.join(process.cwd(), 'src');
+  // 以测试文件自身位置定位仓库根，不依赖进程 cwd：采集器的 cwd 未必是仓库根。
+  const here = path.dirname(fileURLToPath(import.meta.url));
+  const dir = path.join(here, '..', 'src');
   const entries = (await readdir(dir)).filter(entry => entry.endsWith('.js'));
   assert.ok(entries.length > 0);
   const banned = [/ctx\.tools/, /tools\.register/, /tools\.restrict/, /tools\.hook/, /wrapTool/];

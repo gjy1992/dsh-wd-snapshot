@@ -1,7 +1,7 @@
 {
   "schemaVersion": 4,
   "root": "F:\\gitProject\\dsh-plugins\\dsh-wd-snapshot",
-  "generatedAt": 1796047429382,
+  "generatedAt": 1796047762436,
   "files": [
     {
       "path": "scripts/smoke-load.mjs",
@@ -4290,13 +4290,13 @@
     {
       "path": "tests/no-guard.test.mjs",
       "lang": "javascript",
-      "mtimeMs": 1796047429102.0237,
+      "mtimeMs": 1796047762228.7717,
       "symbols": [
         {
           "name": "recordingCtx",
           "kind": "function",
-          "line": 11,
-          "endLine": 34,
+          "line": 12,
+          "endLine": 35,
           "exported": false,
           "signature": "recordingCtx()",
           "file": "tests/no-guard.test.mjs",
@@ -4307,8 +4307,8 @@
         {
           "name": "get",
           "kind": "method",
-          "line": 14,
-          "endLine": 19,
+          "line": 15,
+          "endLine": 20,
           "exported": false,
           "signature": "get(_target, key)",
           "file": "tests/no-guard.test.mjs",
@@ -4325,8 +4325,8 @@
         {
           "name": "on",
           "kind": "method",
-          "line": 23,
-          "endLine": 26,
+          "line": 24,
+          "endLine": 27,
           "exported": false,
           "signature": "on(event)",
           "file": "tests/no-guard.test.mjs",
@@ -4343,8 +4343,8 @@
         {
           "name": "get",
           "kind": "method",
-          "line": 27,
-          "endLine": 30,
+          "line": 28,
+          "endLine": 31,
           "exported": false,
           "signature": "get(service)",
           "file": "tests/no-guard.test.mjs",
@@ -4361,8 +4361,8 @@
         {
           "name": "effect",
           "kind": "method",
-          "line": 31,
-          "endLine": 31,
+          "line": 32,
+          "endLine": 32,
           "exported": false,
           "signature": "effect()",
           "file": "tests/no-guard.test.mjs",
@@ -4382,6 +4382,7 @@
         "node:assert/strict",
         "node:fs/promises",
         "node:path",
+        "node:url",
         "../src/index.js"
       ],
       "importDetails": [
@@ -4439,8 +4440,20 @@
           ]
         },
         {
-          "specifier": "../src/index.js",
+          "specifier": "node:url",
           "line": 8,
+          "kind": "import",
+          "bindings": [
+            {
+              "imported": "fileURLToPath",
+              "local": "fileURLToPath",
+              "kind": "named"
+            }
+          ]
+        },
+        {
+          "specifier": "../src/index.js",
+          "line": 9,
           "kind": "import",
           "bindings": [
             {
@@ -4454,210 +4467,217 @@
       "calls": [
         {
           "name": "Proxy",
-          "line": 13,
+          "line": 14,
           "from": "recordingCtx",
           "fromId": "sym:v1:tests%2Fno-guard.test.mjs#function:recordingCtx@1",
           "qualifier": null
         },
         {
           "name": "push",
-          "line": 15,
+          "line": 16,
           "from": "get",
           "fromId": "sym:v1:tests%2Fno-guard.test.mjs#function:recordingCtx@1/method:get@1",
           "qualifier": "touched"
         },
         {
           "name": "String",
-          "line": 15,
+          "line": 16,
           "from": "get",
           "fromId": "sym:v1:tests%2Fno-guard.test.mjs#function:recordingCtx@1/method:get@1",
           "qualifier": null
         },
         {
           "name": "push",
-          "line": 17,
+          "line": 18,
           "from": "",
           "fromId": "sym:v1:tests%2Fno-guard.test.mjs#function:recordingCtx@1/method:get@1",
           "qualifier": "touched"
         },
         {
           "name": "String",
-          "line": 17,
+          "line": 18,
           "from": "",
           "fromId": "sym:v1:tests%2Fno-guard.test.mjs#function:recordingCtx@1/method:get@1",
           "qualifier": null
         },
         {
           "name": "push",
-          "line": 24,
+          "line": 25,
           "from": "on",
           "fromId": "sym:v1:tests%2Fno-guard.test.mjs#function:recordingCtx@1/method:on@1",
           "qualifier": "touched"
         },
         {
           "name": "push",
-          "line": 28,
+          "line": 29,
           "from": "get",
           "fromId": "sym:v1:tests%2Fno-guard.test.mjs#function:recordingCtx@1/method:get@2",
           "qualifier": "touched"
         },
         {
           "name": "test",
-          "line": 36,
-          "from": "",
-          "fromId": null,
-          "qualifier": null
-        },
-        {
-          "name": "recordingCtx",
           "line": 37,
           "from": "",
           "fromId": null,
           "qualifier": null
         },
         {
-          "name": "apply",
+          "name": "recordingCtx",
           "line": 38,
           "from": "",
           "fromId": null,
           "qualifier": null
         },
         {
-          "name": "filter",
+          "name": "apply",
           "line": 39,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "filter",
+          "line": 40,
           "from": "",
           "fromId": null,
           "qualifier": "touched"
         },
         {
           "name": "startsWith",
-          "line": 39,
+          "line": 40,
           "from": "",
           "fromId": null,
           "qualifier": "entry"
         },
         {
           "name": "deepEqual",
-          "line": 40,
+          "line": 41,
           "from": "",
           "fromId": null,
           "qualifier": "assert"
         },
         {
           "name": "includes",
-          "line": 41,
+          "line": 42,
           "from": "",
           "fromId": null,
           "qualifier": "touched"
         },
         {
           "name": "ok",
-          "line": 41,
+          "line": 42,
           "from": "",
           "fromId": null,
           "qualifier": "assert"
         },
         {
           "name": "test",
-          "line": 44,
+          "line": 45,
           "from": "",
           "fromId": null,
           "qualifier": null
         },
         {
-          "name": "cwd",
-          "line": 45,
+          "name": "dirname",
+          "line": 47,
           "from": "",
           "fromId": null,
-          "qualifier": "process"
+          "qualifier": "path"
+        },
+        {
+          "name": "fileURLToPath",
+          "line": 47,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
         },
         {
           "name": "join",
-          "line": 45,
+          "line": 48,
           "from": "",
           "fromId": null,
           "qualifier": "path"
         },
         {
           "name": "endsWith",
-          "line": 46,
+          "line": 49,
           "from": "",
           "fromId": null,
           "qualifier": "entry"
         },
         {
           "name": "filter",
-          "line": 46,
+          "line": 49,
           "from": "",
           "fromId": null,
           "qualifier": "(await readdir(dir))"
         },
         {
           "name": "readdir",
-          "line": 46,
+          "line": 49,
           "from": "",
           "fromId": null,
           "qualifier": null
         },
         {
           "name": "ok",
-          "line": 47,
+          "line": 50,
           "from": "",
           "fromId": null,
           "qualifier": "assert"
         },
         {
           "name": "join",
-          "line": 50,
+          "line": 53,
           "from": "",
           "fromId": null,
           "qualifier": "path"
         },
         {
           "name": "readFile",
-          "line": 50,
+          "line": 53,
           "from": "",
           "fromId": null,
           "qualifier": null
         },
         {
           "name": "ok",
-          "line": 52,
+          "line": 55,
           "from": "",
           "fromId": null,
           "qualifier": "assert"
         },
         {
           "name": "test",
-          "line": 52,
+          "line": 55,
           "from": "",
           "fromId": null,
           "qualifier": "pattern"
         },
         {
           "name": "test",
-          "line": 57,
+          "line": 60,
           "from": "",
           "fromId": null,
           "qualifier": null
         },
         {
           "name": "deepEqual",
-          "line": 59,
+          "line": 62,
           "from": "",
           "fromId": null,
           "qualifier": "assert"
         },
         {
           "name": "equal",
-          "line": 60,
+          "line": 63,
           "from": "",
           "fromId": null,
           "qualifier": "assert"
         },
         {
           "name": "equal",
-          "line": 61,
+          "line": 64,
           "from": "",
           "fromId": null,
           "qualifier": "assert"
