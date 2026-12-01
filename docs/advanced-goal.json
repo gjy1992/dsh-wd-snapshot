@@ -1,0 +1,250 @@
+{
+  "contractVersion": 4,
+  "items": [
+    {
+      "id": "AC1",
+      "weight": "must",
+      "statement": "插件在每次会话 turn/end 事件后，递归采集当前工作目录的文件清单为快照，每项只记录相对路径 + mtime + size（不做 open/读取文件字节的操作），并按 sessionId 持久化到 ~/.dsh/storages/wd-snapshot/<sessionId>.json。 产物证据：tests/snapshot.test.mjs 断言快照文件包含 path→{mtimeMs,size} 记录、且采集过程未打开文件内容（用 mock fs / 只允许 stat+readdir 的注入替身验证）",
+      "checks": [
+        {
+          "kind": "command",
+          "check": "node --test tests/snapshot.test.mjs",
+          "expect": "fail 0",
+          "evidence": "stdout"
+        },
+        {
+          "kind": "artifact",
+          "check": "fileContains",
+          "args": {
+            "path": "tests/snapshot.test.mjs",
+            "text": "node:test"
+          },
+          "evidence": "diff"
+        }
+      ]
+    },
+    {
+      "id": "AC2",
+      "weight": "must",
+      "statement": "下一回合开始后，插件重新扫描工作目录并与该会话上一份快照对比，正确产出「修改（mtime 或 size 变化）」「新增（快照中不存在）」「删除（磁盘上不存在）」三类差异；每类最多列 20 条，超出时追加「等 N 个」计数。 产物证据：tests/diff.test.mjs 覆盖修改/新增/删除三类各一例、以及 25 个变更文件时输出 20 条 + 「等 5 个」",
+      "checks": [
+        {
+          "kind": "command",
+          "check": "node --test tests/diff.test.mjs",
+          "expect": "fail 0",
+          "evidence": "stdout"
+        },
+        {
+          "kind": "artifact",
+          "check": "fileContains",
+          "args": {
+            "path": "tests/diff.test.mjs",
+            "text": "node:test"
+          },
+          "evidence": "diff"
+        }
+      ]
+    },
+    {
+      "id": "AC3",
+      "weight": "must",
+      "statement": "检测到差异时，插件在用户消息之后、模型请求之前向该会话插入一条合成上下文消息，正文包含每个变更文件的相对路径以及「改动前必须重新读取该文件」的明确指令；没有任何差异时不得插入任何消息。 产物证据：tests/inject.test.mjs 断言无差异场景注入次数为 0，有差异场景注入消息出现在 user/message 之后且含全部变更路径与重读指令",
+      "checks": [
+        {
+          "kind": "command",
+          "check": "node --test tests/inject.test.mjs",
+          "expect": "fail 0",
+          "evidence": "stdout"
+        },
+        {
+          "kind": "artifact",
+          "check": "fileContains",
+          "args": {
+            "path": "tests/inject.test.mjs",
+            "text": "node:test"
+          },
+          "evidence": "diff"
+        }
+      ]
+    },
+    {
+      "id": "AC4",
+      "weight": "must",
+      "statement": "默认忽略 .git、node_modules、dist、build、.venv、__pycache__ 等目录，忽略规则与文件数上限（默认 20000）可通过 cordis.patch.yml 中插件行的 config: 覆盖；文件数超过上限时截断采集并在快照中写入 incomplete: true 标记。 产物证据：tests/config.test.mjs 断言默认忽略目录不进快照、config 覆盖生效、超上限时快照 incomplete 为 true",
+      "checks": [
+        {
+          "kind": "command",
+          "check": "node --test tests/config.test.mjs",
+          "expect": "fail 0",
+          "evidence": "stdout"
+        },
+        {
+          "kind": "artifact",
+          "check": "fileContains",
+          "args": {
+            "path": "tests/config.test.mjs",
+            "text": "node:test"
+          },
+          "evidence": "diff"
+        }
+      ]
+    },
+    {
+      "id": "AC5",
+      "weight": "must",
+      "statement": "快照按 sessionId 隔离：两个会话在同一工作目录下各自维护独立快照，互不覆盖；进程重启后读取已持久化的快照继续对比，而不是重建空基线。 产物证据：tests/session.test.mjs 断言两个 sessionId 写出两份独立文件、重启后从磁盘恢复基线并仍能报出差异",
+      "checks": [
+        {
+          "kind": "command",
+          "check": "node --test tests/session.test.mjs",
+          "expect": "fail 0",
+          "evidence": "stdout"
+        },
+        {
+          "kind": "artifact",
+          "check": "fileContains",
+          "args": {
+            "path": "tests/session.test.mjs",
+            "text": "node:test"
+          },
+          "evidence": "diff"
+        }
+      ]
+    },
+    {
+      "id": "AC6",
+      "weight": "must",
+      "statement": "插件以 dsh 插件形式可被 cordis 组合加载：存在 package.json（name=@rayfalling/dsh-wd-snapshot、type=module、dsh.bundle.patch 指向 ./cordis.patch.yml）与 cordis.patch.yml（insert 一行插件），加载后插件注册成功且不抛错。 产物证据：仓库根存在 package.json 与 cordis.patch.yml，且 smoke-load.mjs 用约定的最小 ctx 替身执行插件入口并通过",
+      "checks": [
+        {
+          "kind": "command",
+          "check": "node scripts/smoke-load.mjs",
+          "expect": "plugin loaded",
+          "evidence": "stdout"
+        },
+        {
+          "kind": "artifact",
+          "check": "fileContains",
+          "args": {
+            "path": "package.json",
+            "text": "@rayfalling/dsh-wd-snapshot"
+          },
+          "evidence": "diff"
+        },
+        {
+          "kind": "artifact",
+          "check": "fileMatches",
+          "args": {
+            "path": "package.json",
+            "pattern": "\"dsh\"\\s*:\\s*\\{[^}]*\"bundle\"[^}]*\"patch\""
+          },
+          "evidence": "diff"
+        }
+      ]
+    },
+    {
+      "id": "AC7",
+      "weight": "must",
+      "statement": "插件为纯提示实现，不注册任何工具拦截：不包裹 write/edit/bash 等任何工具的调用，不阻断、不修改工具参数或结果。 产物证据：tests/no-guard.test.mjs 用替身 ctx 断言插件执行后未注册 tools 的 hook/wrapper，且源码中不出现 tools.restrict 或工具拦截调用",
+      "checks": [
+        {
+          "kind": "command",
+          "check": "node --test tests/no-guard.test.mjs",
+          "expect": "fail 0",
+          "evidence": "stdout"
+        },
+        {
+          "kind": "artifact",
+          "check": "fileContains",
+          "args": {
+            "path": "tests/no-guard.test.mjs",
+            "text": "node:test"
+          },
+          "evidence": "diff"
+        }
+      ]
+    },
+    {
+      "id": "AC8",
+      "weight": "should",
+      "statement": "README.md 说明插件用途、配置项、以及已知局限（只对比相邻两个 turn/end 之间的变化；回合进行中发生的外部修改会被下一次快照吸收而不再提示；mtime+size 粒度可能漏检等长同时间改写）。",
+      "checks": [
+        {
+          "kind": "artifact",
+          "check": "includeFileAndSection",
+          "args": {
+            "path": "README.md",
+            "section": "配置"
+          },
+          "evidence": "diff"
+        },
+        {
+          "kind": "artifact",
+          "check": "includeFileAndSection",
+          "args": {
+            "path": "README.md",
+            "section": "局限"
+          },
+          "evidence": "diff"
+        },
+        {
+          "kind": "judged",
+          "check": "README 的局限说明是否把三条已知局限讲清楚且不夸大防护能力",
+          "evidence": "prose",
+          "checklist": [
+            "「局限」一节写明只对比相邻两次 turn/end 之间的变化",
+            "写明回合进行中的外部修改会被下一次快照吸收而不再提示",
+            "写明 mtime+size 可能漏检同一时间戳粒度内的等长改写",
+            "明确声明插件不做硬拦截、只注入提示，且没有夸大防护能力",
+            "「配置」一节列出全部 config 选项及其默认值"
+          ]
+        }
+      ]
+    }
+  ],
+  "stopConditions": {
+    "impossible": [
+      "DSH 不暴露 session/event 或无法在用户消息之后、模型请求之前插入合成消息",
+      "无法获得当前会话 id 或 cwd，导致快照无法按会话持久化"
+    ],
+    "needsHuman": [
+      "需要在用户机器上安装/启用插件或改动 ~/.dsh 配置，且自动操作被拒绝",
+      "验收标准自相矛盾或实现需要超出纯提示范围的行为"
+    ]
+  },
+  "maxRounds": 8,
+  "interpretations": [
+    {
+      "term": "外部修改",
+      "reading": "相对于该会话上一份 turn/end 快照，已快照文件的 mtimeMs 或 size 任一发生变化。插件不区分改动来源（人、其他进程、或 AI 在快照之后自己写的），因为 AI 自己在回合内的写入在 turn/end 已进入基线。"
+    },
+    {
+      "term": "工作目录",
+      "reading": "该会话当前的 cwd，即会话 workspace root；切换 cwd 后按新 cwd 重新采集，旧快照不参与对比。"
+    },
+    {
+      "term": "不读取文件内容",
+      "reading": "采集与对比只允许调用 stat/lstat/readdir，不得 open/read 文件字节，不得计算哈希。"
+    },
+    {
+      "term": "注入",
+      "reading": "向该会话追加一条 role 为 user（或框架的 context 角色）的合成消息，其位置严格在触发本回合的用户消息之后、发给模型的请求之前。"
+    },
+    {
+      "term": "新增",
+      "reading": "扫描结果中存在、而上一份快照中不存在的路径。"
+    },
+    {
+      "term": "删除",
+      "reading": "上一份快照中存在、而本次扫描结果中不存在的路径。"
+    },
+    {
+      "term": "文件数上限",
+      "reading": "一次采集记录的路径条目数上限，默认 20000；达到上限即停止采集并写 incomplete: true，而不是按目录或按文件类型抽样。"
+    },
+    {
+      "term": "相邻两个 turn/end",
+      "reading": "同一会话按事件序列相邻的两次 turn/end；中间的 turn/start、工具调用不产生额外快照。"
+    }
+  ]
+}
