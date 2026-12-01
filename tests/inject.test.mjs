@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { createFakeFs } from './helpers/fake-fs.mjs';
 import { createSnapshotHooks } from '../src/hooks.js';
 import { resolveConfig } from '../src/config.js';
-import { renderContext } from '../src/render.js';
+import { renderContext, NOTICE_BANNER } from '../src/render.js';
 
 const HOME = '/home/me';
 
@@ -72,7 +72,8 @@ test('turn/end 采集基线，下一次 user/message 报出外部修改并注入
   assert.match(text, /b\.png/);
   assert.match(text, /必须重新读取|必须先重新读取|改动这些文件之前必须先重新读取/);
   assert.equal(h.inbox[0].role, 'user');
-  assert.equal(h.inbox[0].source.kind, 'user');
+  assert.equal(h.inbox[0].source.kind, 'wd-snapshot', '注入的是插件上下文，不是人类输入');
+  assert.equal(h.inbox[0].source.form, 'notice');
 });
 
 test('无差异时零注入', async () => {
@@ -147,4 +148,45 @@ test('宿主侧时序：只走 inject（next-step 且不唤醒），绝不用会
   assert.equal(h.inbox[0].role, 'user');
   assert.equal(h.inbox[0].source.form, 'notice');
   assert.ok(String(h.inbox[0].source.summary).length <= 120, 'summary 受 120 字符上限约束');
+});
+test('回声防护：插件自己注入的 notice 再作为 user/message 回来时不再触发注入', async () => {
+  const fs = createFakeFs({ 'a.txt': { mtimeMs: 1, size: 1 } });
+  const h = host(fs);
+  await h.hooks.handleSessionEvent(h.session, { type: 'turn/end', data: { turn: 1 } });
+  fs.touch('a.txt', { mtimeMs: 9 });
+  await h.hooks.handleSessionEvent(h.session, { type: 'user/message', data: { id: 'u1', role: 'user', content: [{ type: 'text', text: '改一下 a.txt' }], source: { kind: 'user' } } });
+  assert.equal(h.inbox.length, 1, '真实用户消息触发一次注入');
+
+  // 模拟自己的 notice 被记录成 user/message 后再次投递进来
+  const own = h.inbox[0];
+  await h.hooks.handleSessionEvent(h.session, { type: 'user/message', data: own });
+  assert.equal(h.inbox.length, 1, '自己的 notice 不得引发第二次注入');
+});
+
+test('一轮之内只比对一次：同一轮里的多次 user/message 不会重复注入', async () => {
+  const fs = createFakeFs({ 'a.txt': { mtimeMs: 1, size: 1 } });
+  const h = host(fs);
+  await h.hooks.handleSessionEvent(h.session, { type: 'turn/end', data: { turn: 1 } });
+  fs.touch('a.txt', { mtimeMs: 5 });
+  await h.hooks.handleSessionEvent(h.session, { type: 'user/message', data: { content: [{ type: 'text', text: '开始了' }] } });
+  assert.equal(h.inbox.length, 1);
+
+  fs.touch('b.txt', { mtimeMs: 6, size: 3 });
+  await h.hooks.handleSessionEvent(h.session, { type: 'user/message', data: { content: [{ type: 'text', text: '继续' }] } });
+  assert.equal(h.inbox.length, 1, '同一轮不得再注入');
+
+  // 下一轮结束、基线刷新后，闸门重新打开
+  await h.hooks.handleSessionEvent(h.session, { type: 'turn/end', data: { turn: 2 } });
+  fs.touch('c.txt', { mtimeMs: 7, size: 4 });
+  await h.hooks.handleSessionEvent(h.session, { type: 'user/message', data: { content: [{ type: 'text', text: '新一轮' }] } });
+  assert.equal(h.inbox.length, 2, '新的一轮应当重新注入');
+});
+
+test('NOTICE_BANNER 出现在注入正文的首行', async () => {
+  const fs = createFakeFs({ 'a.txt': { mtimeMs: 1, size: 1 } });
+  const h = host(fs);
+  await h.hooks.handleSessionEvent(h.session, { type: 'turn/end', data: { turn: 1 } });
+  fs.touch('a.txt', { mtimeMs: 3 });
+  await h.hooks.handleSessionEvent(h.session, { type: 'user/message', data: { content: [{ type: 'text', text: 'hi' }] } });
+  assert.ok(h.inbox[0].content[0].text.startsWith(NOTICE_BANNER));
 });

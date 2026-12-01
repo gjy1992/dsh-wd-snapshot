@@ -7,6 +7,9 @@
  * @module @gjy1992/dsh-wd-snapshot/render
  */
 
+/** 注入正文的首行标记：既用于识别「这是插件自己发的消息」，也是用户看到的抬头。 */
+export const NOTICE_BANNER = '[工作目录变化]';
+
 /** 一组最多列多少条时也不整个吞掉路径：保留 shown，溢出写成「等 N 个」。 */
 function section(title, group) {
   if (group.paths.length === 0) return [];
@@ -23,7 +26,7 @@ function section(title, group) {
 export function renderContext(diff) {
   if (!diff.hasChanges) return '';
   const lines = [
-    '[工作目录变化] 以下文件在你上次看到之后被外部（用户或其他进程）修改过，',
+    NOTICE_BANNER + ' 以下文件在你上次看到之后被外部（用户或其他进程）修改过，',
     '你当前对它们内容的记忆已经失效。改动这些文件之前必须先重新读取；',
     '不要基于旧内容直接覆盖。',
     '',

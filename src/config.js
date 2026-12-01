@@ -17,6 +17,8 @@ export const DEFAULT_IGNORE_DIRS = Object.freeze([
   '.next',
   '.cache',
   '.dsh',
+  // dsh 自己的工具状态：code-index 等会在每次工具调用后重写，属于内部噪声。
+  '.dsh-code-index',
 ]);
 
 export const CONFIG_DEFAULTS = Object.freeze({

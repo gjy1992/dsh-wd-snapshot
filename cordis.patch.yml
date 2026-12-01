@@ -10,7 +10,7 @@
       config:
         enabled: true
         # Directory names never entered while scanning (matched on basename).
-        ignoreDirs: ['.git', 'node_modules', 'dist', 'build', '.venv', 'venv', '__pycache__', '.next', '.cache', '.dsh']
+        ignoreDirs: ['.git', 'node_modules', 'dist', 'build', '.venv', 'venv', '__pycache__', '.next', '.cache', '.dsh', '.dsh-code-index']
         # Path entries recorded per snapshot. Above this the snapshot is
         # truncated and marked incomplete.
         maxFiles: 20000

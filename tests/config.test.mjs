@@ -55,3 +55,12 @@ test('配置归一化：非法值回落到默认值', () => {
   assert.equal(config.enabled, true);
   assert.equal(resolveConfig({ enabled: false }).enabled, false);
 });
+test('dsh 内部工具目录 .dsh-code-index 默认不进快照', async () => {
+  const fs = createFakeFs({
+    'keep.txt': { size: 1 },
+    '.dsh-code-index/42b8e034.json': { size: 2 },
+  });
+  const config = resolveConfig(undefined);
+  const snap = await scanTree({ cwd: '/work', fs, ignoreDirs: config.ignoreDirs, maxFiles: config.maxFiles });
+  assert.deepEqual(Object.keys(snap.files), ['keep.txt']);
+});

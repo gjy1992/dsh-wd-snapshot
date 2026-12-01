@@ -12,7 +12,7 @@ import { randomUUID } from 'node:crypto';
 import { scanTree } from './scan.js';
 import { createStateStore } from './state.js';
 import { diffSnapshots } from './diff.js';
-import { renderContext, summarize } from './render.js';
+import { renderContext, summarize, NOTICE_BANNER } from './render.js';
 
 /**
  * @param {object} options
@@ -28,10 +28,30 @@ export function createSnapshotHooks({ ctx, config, fs, homeDir, now = Date.now, 
   const store = createStateStore({ homeDir, storageDir: config.storageDir, fs });
   const injected = [];
   const errors = [];
+  /**
+   * 本轮是否已经比对过。
+   *
+   * 注入的是一条 role=user 的消息，它本身会以 `user/message` 事件再进来；如果不设闸，
+   * 就会「比对 → 注入 → 又被当成用户消息 → 再比对 → 再注入」地回声自激。
+   * 闸门在 turn/end 采集基线时打开，本轮第一次真正的用户消息用掉它。
+   */
+  let comparedThisTurn = false;
   /** 串行化，避免同一会话的采集与比对交错。 */
   let queue = Promise.resolve();
 
   const cwdOf = session => session?.header?.cwd ?? process.cwd();
+
+  /**
+   * 判断这条 user/message 是不是插件自己刚注入的 notice。
+   * @param {object | undefined} message - 事件里的 UserMessage。
+   * @returns {boolean}
+   */
+  function isOwnNotice(message) {
+    const summary = message?.source?.summary;
+    if (typeof summary === 'string' && summary.startsWith('工作目录变化')) return true;
+    const blocks = Array.isArray(message?.content) ? message.content : [];
+    return blocks.some(block => typeof block?.text === 'string' && block.text.startsWith(NOTICE_BANNER));
+  }
 
   function agentFor(sessionId) {
     const agents = typeof ctx.get === 'function' ? ctx.get('agents') : undefined;
@@ -59,7 +79,9 @@ export function createSnapshotHooks({ ctx, config, fs, homeDir, now = Date.now, 
       id: randomUUID(),
       role: 'user',
       content: [{ type: 'text', text }],
-      source: { kind: 'user', form: 'notice', summary: summarize(diff) },
+      // 自定义 kind：这条是插件注入的上下文，不是人类输入。与宿主内置的
+      // 'agent-instructions' 同属「user 角色承载的上下文」，靠 source.kind 区分。
+      source: { kind: 'wd-snapshot', form: 'notice', summary: summarize(diff) },
     };
     agent.inject(message);
     injected.push({ sessionId: session.id, text, diff });
@@ -78,8 +100,23 @@ export function createSnapshotHooks({ ctx, config, fs, homeDir, now = Date.now, 
     errors,
     /** 供测试与 index 复用的入口。 */
     handleSessionEvent(session, event) {
-      if (event?.type === 'turn/end') return enqueue(() => capture(session));
-      if (event?.type === 'user/message') return enqueue(() => compareAndInject(session));
+      if (event?.type === 'turn/end') {
+        // 整轮结束：记录基线，并为本轮重新打开比对闸门。
+        return enqueue(async () => {
+          await capture(session);
+          comparedThisTurn = false;
+        });
+      }
+      if (event?.type === 'user/message') {
+        // 回声防护：插件自己注入的 notice 会以 user/message 事件回来，必须忽略。
+        if (isOwnNotice(event?.data)) return queue;
+        // 一轮之内只比对一次：后续步骤里的 user 消息不再重复注入。
+        if (comparedThisTurn) return queue;
+        return enqueue(async () => {
+          comparedThisTurn = true;
+          await compareAndInject(session);
+        });
+      }
       return queue;
     },
   };

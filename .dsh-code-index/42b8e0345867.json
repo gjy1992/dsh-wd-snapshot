@@ -1,7 +1,7 @@
 {
-  "schemaVersion": 4,
+  "schemaVersion": 5,
   "root": "F:\\gitProject\\dsh-plugins\\dsh-wd-snapshot",
-  "generatedAt": 1796086880019,
+  "generatedAt": 1796129327637,
   "files": [
     {
       "path": "scripts/smoke-load.mjs",
@@ -248,13 +248,13 @@
     {
       "path": "src/config.js",
       "lang": "javascript",
-      "mtimeMs": 1796086879382.5415,
+      "mtimeMs": 1796129207530.6062,
       "symbols": [
         {
           "name": "DEFAULT_IGNORE_DIRS",
           "kind": "variable",
           "line": 9,
-          "endLine": 20,
+          "endLine": 22,
           "exported": true,
           "signature": "DEFAULT_IGNORE_DIRS",
           "file": "src/config.js",
@@ -265,8 +265,8 @@
         {
           "name": "CONFIG_DEFAULTS",
           "kind": "variable",
-          "line": 22,
-          "endLine": 35,
+          "line": 24,
+          "endLine": 37,
           "exported": true,
           "signature": "CONFIG_DEFAULTS",
           "file": "src/config.js",
@@ -277,8 +277,8 @@
         {
           "name": "positiveInt",
           "kind": "function",
-          "line": 37,
-          "endLine": 40,
+          "line": 39,
+          "endLine": 42,
           "exported": false,
           "signature": "positiveInt(value, fallback)",
           "file": "src/config.js",
@@ -289,8 +289,8 @@
         {
           "name": "resolveConfig",
           "kind": "function",
-          "line": 47,
-          "endLine": 62,
+          "line": 49,
+          "endLine": 64,
           "exported": true,
           "signature": "resolveConfig(config)",
           "file": "src/config.js",
@@ -311,84 +311,84 @@
         },
         {
           "name": "freeze",
-          "line": 22,
+          "line": 24,
           "from": "",
           "fromId": null,
           "qualifier": "Object"
         },
         {
           "name": "Number",
-          "line": 38,
+          "line": 40,
           "from": "positiveInt",
           "fromId": "sym:v1:src%2Fconfig.js#function:positiveInt@1",
           "qualifier": null
         },
         {
           "name": "floor",
-          "line": 39,
+          "line": 41,
           "from": "positiveInt",
           "fromId": "sym:v1:src%2Fconfig.js#function:positiveInt@1",
           "qualifier": "Math"
         },
         {
           "name": "isFinite",
-          "line": 39,
+          "line": 41,
           "from": "positiveInt",
           "fromId": "sym:v1:src%2Fconfig.js#function:positiveInt@1",
           "qualifier": "Number"
         },
         {
           "name": "isArray",
-          "line": 49,
+          "line": 51,
           "from": "resolveConfig",
           "fromId": "sym:v1:src%2Fconfig.js#function:resolveConfig@1",
           "qualifier": "Array"
         },
         {
           "name": "filter",
-          "line": 50,
+          "line": 52,
           "from": "resolveConfig",
           "fromId": "sym:v1:src%2Fconfig.js#function:resolveConfig@1",
           "qualifier": "raw.ignoreDirs.map(entry => String(entry))"
         },
         {
           "name": "map",
-          "line": 50,
+          "line": 52,
           "from": "resolveConfig",
           "fromId": "sym:v1:src%2Fconfig.js#function:resolveConfig@1",
           "qualifier": "raw.ignoreDirs"
         },
         {
           "name": "String",
-          "line": 50,
+          "line": 52,
           "from": "",
           "fromId": "sym:v1:src%2Fconfig.js#function:resolveConfig@1",
           "qualifier": null
         },
         {
           "name": "positiveInt",
-          "line": 55,
+          "line": 57,
           "from": "resolveConfig",
           "fromId": "sym:v1:src%2Fconfig.js#function:resolveConfig@1",
           "qualifier": null
         },
         {
           "name": "positiveInt",
-          "line": 56,
+          "line": 58,
           "from": "resolveConfig",
           "fromId": "sym:v1:src%2Fconfig.js#function:resolveConfig@1",
           "qualifier": null
         },
         {
           "name": "trim",
-          "line": 57,
+          "line": 59,
           "from": "resolveConfig",
           "fromId": "sym:v1:src%2Fconfig.js#function:resolveConfig@1",
           "qualifier": "raw.storageDir"
         },
         {
           "name": "trim",
-          "line": 58,
+          "line": 60,
           "from": "resolveConfig",
           "fromId": "sym:v1:src%2Fconfig.js#function:resolveConfig@1",
           "qualifier": "raw.storageDir"
@@ -562,13 +562,13 @@
     {
       "path": "src/hooks.js",
       "lang": "javascript",
-      "mtimeMs": 1796086879446.7124,
+      "mtimeMs": 1796129327266.1123,
       "symbols": [
         {
           "name": "createSnapshotHooks",
           "kind": "function",
           "line": 27,
-          "endLine": 86,
+          "endLine": 123,
           "exported": true,
           "signature": "createSnapshotHooks({ ctx, config, fs, homeDir, now = Date.now, scan = scanTr...",
           "file": "src/hooks.js",
@@ -577,10 +577,28 @@
           "ordinal": 1
         },
         {
+          "name": "isOwnNotice",
+          "kind": "function",
+          "line": 49,
+          "endLine": 54,
+          "exported": false,
+          "signature": "isOwnNotice(message)",
+          "file": "src/hooks.js",
+          "id": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/function:isOwnNotice@1",
+          "scope": [
+            {
+              "kind": "function",
+              "name": "createSnapshotHooks",
+              "ordinal": 1
+            }
+          ],
+          "ordinal": 1
+        },
+        {
           "name": "agentFor",
           "kind": "function",
-          "line": 36,
-          "endLine": 40,
+          "line": 56,
+          "endLine": 60,
           "exported": false,
           "signature": "agentFor(sessionId)",
           "file": "src/hooks.js",
@@ -597,8 +615,8 @@
         {
           "name": "capture",
           "kind": "function",
-          "line": 42,
-          "endLine": 45,
+          "line": 62,
+          "endLine": 65,
           "exported": false,
           "signature": "capture(session)",
           "file": "src/hooks.js",
@@ -615,8 +633,8 @@
         {
           "name": "compareAndInject",
           "kind": "function",
-          "line": 47,
-          "endLine": 66,
+          "line": 67,
+          "endLine": 88,
           "exported": false,
           "signature": "compareAndInject(session)",
           "file": "src/hooks.js",
@@ -633,8 +651,8 @@
         {
           "name": "enqueue",
           "kind": "function",
-          "line": 68,
-          "endLine": 73,
+          "line": 90,
+          "endLine": 95,
           "exported": false,
           "signature": "enqueue(task)",
           "file": "src/hooks.js",
@@ -651,8 +669,8 @@
         {
           "name": "handleSessionEvent",
           "kind": "method",
-          "line": 80,
-          "endLine": 84,
+          "line": 102,
+          "endLine": 121,
           "exported": false,
           "signature": "handleSessionEvent(session, event)",
           "file": "src/hooks.js",
@@ -737,6 +755,11 @@
               "imported": "summarize",
               "local": "summarize",
               "kind": "named"
+            },
+            {
+              "imported": "NOTICE_BANNER",
+              "local": "NOTICE_BANNER",
+              "kind": "named"
             }
           ]
         }
@@ -751,183 +774,218 @@
         },
         {
           "name": "resolve",
-          "line": 32,
+          "line": 40,
           "from": "createSnapshotHooks",
           "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1",
           "qualifier": "Promise"
         },
         {
           "name": "cwd",
-          "line": 34,
+          "line": 42,
           "from": "cwdOf",
           "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1",
           "qualifier": "process"
         },
         {
+          "name": "startsWith",
+          "line": 51,
+          "from": "isOwnNotice",
+          "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/function:isOwnNotice@1",
+          "qualifier": "summary"
+        },
+        {
+          "name": "isArray",
+          "line": 52,
+          "from": "isOwnNotice",
+          "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/function:isOwnNotice@1",
+          "qualifier": "Array"
+        },
+        {
+          "name": "some",
+          "line": 53,
+          "from": "isOwnNotice",
+          "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/function:isOwnNotice@1",
+          "qualifier": "blocks"
+        },
+        {
+          "name": "startsWith",
+          "line": 53,
+          "from": "",
+          "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/function:isOwnNotice@1",
+          "qualifier": "block.text"
+        },
+        {
           "name": "get",
-          "line": 37,
+          "line": 57,
           "from": "agentFor",
           "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/function:agentFor@1",
           "qualifier": "ctx"
         },
         {
           "name": "get",
-          "line": 39,
+          "line": 59,
           "from": "agentFor",
           "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/function:agentFor@1",
           "qualifier": "agents"
         },
         {
           "name": "cwdOf",
-          "line": 43,
+          "line": 63,
           "from": "capture",
           "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/function:capture@1",
           "qualifier": null
         },
         {
           "name": "now",
-          "line": 43,
+          "line": 63,
           "from": "capture",
           "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/function:capture@1",
           "qualifier": null
         },
         {
           "name": "scan",
-          "line": 43,
+          "line": 63,
           "from": "capture",
           "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/function:capture@1",
           "qualifier": null
         },
         {
           "name": "save",
-          "line": 44,
+          "line": 64,
           "from": "capture",
           "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/function:capture@1",
           "qualifier": "store"
         },
         {
           "name": "cwdOf",
-          "line": 49,
+          "line": 69,
           "from": "compareAndInject",
           "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/function:compareAndInject@1",
           "qualifier": null
         },
         {
           "name": "baselineFor",
-          "line": 50,
+          "line": 70,
           "from": "compareAndInject",
           "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/function:compareAndInject@1",
           "qualifier": "store"
         },
         {
           "name": "now",
-          "line": 52,
+          "line": 72,
           "from": "compareAndInject",
           "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/function:compareAndInject@1",
           "qualifier": null
         },
         {
           "name": "scan",
-          "line": 52,
+          "line": 72,
           "from": "compareAndInject",
           "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/function:compareAndInject@1",
           "qualifier": null
         },
         {
           "name": "diffSnapshots",
-          "line": 53,
+          "line": 73,
           "from": "compareAndInject",
           "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/function:compareAndInject@1",
           "qualifier": null
         },
         {
           "name": "agentFor",
-          "line": 55,
+          "line": 75,
           "from": "compareAndInject",
           "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/function:compareAndInject@1",
           "qualifier": null
         },
         {
           "name": "renderContext",
-          "line": 57,
+          "line": 77,
           "from": "compareAndInject",
           "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/function:compareAndInject@1",
           "qualifier": null
         },
         {
           "name": "randomUUID",
-          "line": 59,
+          "line": 79,
           "from": "compareAndInject",
           "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/function:compareAndInject@1",
           "qualifier": null
         },
         {
           "name": "summarize",
-          "line": 62,
+          "line": 84,
           "from": "compareAndInject",
           "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/function:compareAndInject@1",
           "qualifier": null
         },
         {
           "name": "inject",
-          "line": 64,
+          "line": 86,
           "from": "compareAndInject",
           "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/function:compareAndInject@1",
           "qualifier": "agent"
         },
         {
           "name": "push",
-          "line": 65,
+          "line": 87,
           "from": "compareAndInject",
           "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/function:compareAndInject@1",
           "qualifier": "injected"
         },
         {
           "name": "catch",
-          "line": 69,
+          "line": 91,
           "from": "enqueue",
           "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/function:enqueue@1",
           "qualifier": "queue.then(task)"
         },
         {
           "name": "then",
-          "line": 69,
+          "line": 91,
           "from": "enqueue",
           "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/function:enqueue@1",
           "qualifier": "queue"
         },
         {
           "name": "push",
-          "line": 70,
+          "line": 92,
           "from": "",
           "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/function:enqueue@1",
           "qualifier": "errors"
         },
         {
+          "name": "enqueue",
+          "line": 105,
+          "from": "handleSessionEvent",
+          "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/method:handleSessionEvent@1",
+          "qualifier": null
+        },
+        {
           "name": "capture",
-          "line": 81,
+          "line": 106,
           "from": "",
           "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/method:handleSessionEvent@1",
           "qualifier": null
         },
         {
+          "name": "isOwnNotice",
+          "line": 112,
+          "from": "handleSessionEvent",
+          "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/method:handleSessionEvent@1",
+          "qualifier": null
+        },
+        {
           "name": "enqueue",
-          "line": 81,
+          "line": 115,
           "from": "handleSessionEvent",
           "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/method:handleSessionEvent@1",
           "qualifier": null
         },
         {
           "name": "compareAndInject",
-          "line": 82,
+          "line": 117,
           "from": "",
-          "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/method:handleSessionEvent@1",
-          "qualifier": null
-        },
-        {
-          "name": "enqueue",
-          "line": 82,
-          "from": "handleSessionEvent",
           "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/method:handleSessionEvent@1",
           "qualifier": null
         }
@@ -1149,13 +1207,25 @@
     {
       "path": "src/render.js",
       "lang": "javascript",
-      "mtimeMs": 1796086879521.2942,
+      "mtimeMs": 1796129154747.609,
       "symbols": [
+        {
+          "name": "NOTICE_BANNER",
+          "kind": "variable",
+          "line": 11,
+          "endLine": 11,
+          "exported": true,
+          "signature": "NOTICE_BANNER",
+          "file": "src/render.js",
+          "id": "sym:v1:src%2Frender.js#owner:NOTICE_BANNER@1",
+          "scope": [],
+          "ordinal": 1
+        },
         {
           "name": "section",
           "kind": "function",
-          "line": 11,
-          "endLine": 17,
+          "line": 14,
+          "endLine": 20,
           "exported": false,
           "signature": "section(title, group)",
           "file": "src/render.js",
@@ -1166,8 +1236,8 @@
         {
           "name": "renderContext",
           "kind": "function",
-          "line": 23,
-          "endLine": 37,
+          "line": 26,
+          "endLine": 40,
           "exported": true,
           "signature": "renderContext(diff)",
           "file": "src/render.js",
@@ -1178,8 +1248,8 @@
         {
           "name": "summarize",
           "kind": "function",
-          "line": 40,
-          "endLine": 46,
+          "line": 43,
+          "endLine": 49,
           "exported": true,
           "signature": "summarize(diff)",
           "file": "src/render.js",
@@ -1193,66 +1263,17 @@
       "calls": [
         {
           "name": "push",
-          "line": 14,
+          "line": 17,
           "from": "section",
           "fromId": "sym:v1:src%2Frender.js#function:section@1",
           "qualifier": "lines"
         },
         {
           "name": "push",
-          "line": 15,
+          "line": 18,
           "from": "section",
           "fromId": "sym:v1:src%2Frender.js#function:section@1",
           "qualifier": "lines"
-        },
-        {
-          "name": "push",
-          "line": 31,
-          "from": "renderContext",
-          "fromId": "sym:v1:src%2Frender.js#function:renderContext@1",
-          "qualifier": "lines"
-        },
-        {
-          "name": "section",
-          "line": 31,
-          "from": "renderContext",
-          "fromId": "sym:v1:src%2Frender.js#function:renderContext@1",
-          "qualifier": null
-        },
-        {
-          "name": "push",
-          "line": 32,
-          "from": "renderContext",
-          "fromId": "sym:v1:src%2Frender.js#function:renderContext@1",
-          "qualifier": "lines"
-        },
-        {
-          "name": "section",
-          "line": 32,
-          "from": "renderContext",
-          "fromId": "sym:v1:src%2Frender.js#function:renderContext@1",
-          "qualifier": null
-        },
-        {
-          "name": "push",
-          "line": 33,
-          "from": "renderContext",
-          "fromId": "sym:v1:src%2Frender.js#function:renderContext@1",
-          "qualifier": "lines"
-        },
-        {
-          "name": "section",
-          "line": 33,
-          "from": "renderContext",
-          "fromId": "sym:v1:src%2Frender.js#function:renderContext@1",
-          "qualifier": null
-        },
-        {
-          "name": "includes",
-          "line": 34,
-          "from": "renderContext",
-          "fromId": "sym:v1:src%2Frender.js#function:renderContext@1",
-          "qualifier": "diff.suppressed"
         },
         {
           "name": "push",
@@ -1262,11 +1283,11 @@
           "qualifier": "lines"
         },
         {
-          "name": "includes",
-          "line": 35,
+          "name": "section",
+          "line": 34,
           "from": "renderContext",
           "fromId": "sym:v1:src%2Frender.js#function:renderContext@1",
-          "qualifier": "diff.suppressed"
+          "qualifier": null
         },
         {
           "name": "push",
@@ -1276,43 +1297,92 @@
           "qualifier": "lines"
         },
         {
-          "name": "join",
+          "name": "section",
+          "line": 35,
+          "from": "renderContext",
+          "fromId": "sym:v1:src%2Frender.js#function:renderContext@1",
+          "qualifier": null
+        },
+        {
+          "name": "push",
           "line": 36,
           "from": "renderContext",
           "fromId": "sym:v1:src%2Frender.js#function:renderContext@1",
           "qualifier": "lines"
         },
         {
+          "name": "section",
+          "line": 36,
+          "from": "renderContext",
+          "fromId": "sym:v1:src%2Frender.js#function:renderContext@1",
+          "qualifier": null
+        },
+        {
+          "name": "includes",
+          "line": 37,
+          "from": "renderContext",
+          "fromId": "sym:v1:src%2Frender.js#function:renderContext@1",
+          "qualifier": "diff.suppressed"
+        },
+        {
           "name": "push",
-          "line": 42,
+          "line": 37,
+          "from": "renderContext",
+          "fromId": "sym:v1:src%2Frender.js#function:renderContext@1",
+          "qualifier": "lines"
+        },
+        {
+          "name": "includes",
+          "line": 38,
+          "from": "renderContext",
+          "fromId": "sym:v1:src%2Frender.js#function:renderContext@1",
+          "qualifier": "diff.suppressed"
+        },
+        {
+          "name": "push",
+          "line": 38,
+          "from": "renderContext",
+          "fromId": "sym:v1:src%2Frender.js#function:renderContext@1",
+          "qualifier": "lines"
+        },
+        {
+          "name": "join",
+          "line": 39,
+          "from": "renderContext",
+          "fromId": "sym:v1:src%2Frender.js#function:renderContext@1",
+          "qualifier": "lines"
+        },
+        {
+          "name": "push",
+          "line": 45,
           "from": "summarize",
           "fromId": "sym:v1:src%2Frender.js#function:summarize@1",
           "qualifier": "parts"
         },
         {
           "name": "push",
-          "line": 43,
+          "line": 46,
           "from": "summarize",
           "fromId": "sym:v1:src%2Frender.js#function:summarize@1",
           "qualifier": "parts"
         },
         {
           "name": "push",
-          "line": 44,
+          "line": 47,
           "from": "summarize",
           "fromId": "sym:v1:src%2Frender.js#function:summarize@1",
           "qualifier": "parts"
         },
         {
           "name": "join",
-          "line": 45,
+          "line": 48,
           "from": "summarize",
           "fromId": "sym:v1:src%2Frender.js#function:summarize@1",
           "qualifier": "parts"
         },
         {
           "name": "slice",
-          "line": 45,
+          "line": 48,
           "from": "summarize",
           "fromId": "sym:v1:src%2Frender.js#function:summarize@1",
           "qualifier": "('工作目录变化: ' + parts.join(', '))"
@@ -1847,7 +1917,7 @@
     {
       "path": "tests/config.test.mjs",
       "lang": "javascript",
-      "mtimeMs": 1796047429024.8792,
+      "mtimeMs": 1796129222010.465,
       "symbols": [],
       "imports": [
         "node:test",
@@ -2154,6 +2224,48 @@
           "from": "",
           "fromId": null,
           "qualifier": null
+        },
+        {
+          "name": "test",
+          "line": 58,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "createFakeFs",
+          "line": 59,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "resolveConfig",
+          "line": 63,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "scanTree",
+          "line": 64,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "deepEqual",
+          "line": 65,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "keys",
+          "line": 65,
+          "from": "",
+          "fromId": null,
+          "qualifier": "Object"
         }
       ],
       "diagnostic": {
@@ -3426,7 +3538,7 @@
     {
       "path": "tests/inject.test.mjs",
       "lang": "javascript",
-      "mtimeMs": 1796047428981.2874,
+      "mtimeMs": 1796129327352.0845,
       "symbols": [
         {
           "name": "HOME",
@@ -3672,6 +3784,11 @@
               "imported": "renderContext",
               "local": "renderContext",
               "kind": "named"
+            },
+            {
+              "imported": "NOTICE_BANNER",
+              "local": "NOTICE_BANNER",
+              "kind": "named"
             }
           ]
         }
@@ -3881,32 +3998,32 @@
           "qualifier": "assert"
         },
         {
-          "name": "test",
-          "line": 78,
+          "name": "equal",
+          "line": 76,
           "from": "",
           "fromId": null,
-          "qualifier": null
+          "qualifier": "assert"
         },
         {
-          "name": "createFakeFs",
+          "name": "test",
           "line": 79,
           "from": "",
           "fromId": null,
           "qualifier": null
         },
         {
-          "name": "host",
+          "name": "createFakeFs",
           "line": 80,
           "from": "",
           "fromId": null,
           "qualifier": null
         },
         {
-          "name": "handleSessionEvent",
+          "name": "host",
           "line": 81,
           "from": "",
           "fromId": null,
-          "qualifier": "h.hooks"
+          "qualifier": null
         },
         {
           "name": "handleSessionEvent",
@@ -3916,116 +4033,116 @@
           "qualifier": "h.hooks"
         },
         {
-          "name": "equal",
+          "name": "handleSessionEvent",
           "line": 83,
+          "from": "",
+          "fromId": null,
+          "qualifier": "h.hooks"
+        },
+        {
+          "name": "equal",
+          "line": 84,
           "from": "",
           "fromId": null,
           "qualifier": "assert"
         },
         {
           "name": "test",
-          "line": 86,
-          "from": "",
-          "fromId": null,
-          "qualifier": null
-        },
-        {
-          "name": "createFakeFs",
           "line": 87,
           "from": "",
           "fromId": null,
           "qualifier": null
         },
         {
-          "name": "host",
+          "name": "createFakeFs",
           "line": 88,
           "from": "",
           "fromId": null,
           "qualifier": null
         },
         {
-          "name": "handleSessionEvent",
+          "name": "host",
           "line": 89,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "handleSessionEvent",
+          "line": 90,
           "from": "",
           "fromId": null,
           "qualifier": "h.hooks"
         },
         {
           "name": "equal",
-          "line": 90,
+          "line": 91,
           "from": "",
           "fromId": null,
           "qualifier": "assert"
         },
         {
           "name": "test",
-          "line": 93,
-          "from": "",
-          "fromId": null,
-          "qualifier": null
-        },
-        {
-          "name": "createFakeFs",
           "line": 94,
           "from": "",
           "fromId": null,
           "qualifier": null
         },
         {
-          "name": "host",
+          "name": "createFakeFs",
           "line": 95,
           "from": "",
           "fromId": null,
           "qualifier": null
         },
         {
-          "name": "handleSessionEvent",
+          "name": "host",
           "line": 96,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "handleSessionEvent",
+          "line": 97,
           "from": "",
           "fromId": null,
           "qualifier": "h.hooks"
         },
         {
           "name": "remove",
-          "line": 97,
-          "from": "",
-          "fromId": null,
-          "qualifier": "fs"
-        },
-        {
-          "name": "touch",
           "line": 98,
           "from": "",
           "fromId": null,
           "qualifier": "fs"
         },
         {
+          "name": "touch",
+          "line": 99,
+          "from": "",
+          "fromId": null,
+          "qualifier": "fs"
+        },
+        {
           "name": "push",
-          "line": 101,
+          "line": 102,
           "from": "",
           "fromId": null,
           "qualifier": "h.order"
         },
         {
           "name": "handleSessionEvent",
-          "line": 102,
+          "line": 103,
           "from": "",
           "fromId": null,
           "qualifier": "h.hooks"
         },
         {
           "name": "equal",
-          "line": 104,
-          "from": "",
-          "fromId": null,
-          "qualifier": "assert"
-        },
-        {
-          "name": "indexOf",
           "line": 105,
           "from": "",
           "fromId": null,
-          "qualifier": "h.order"
+          "qualifier": "assert"
         },
         {
           "name": "indexOf",
@@ -4035,11 +4152,11 @@
           "qualifier": "h.order"
         },
         {
-          "name": "ok",
+          "name": "indexOf",
           "line": 107,
           "from": "",
           "fromId": null,
-          "qualifier": "assert"
+          "qualifier": "h.order"
         },
         {
           "name": "ok",
@@ -4049,8 +4166,8 @@
           "qualifier": "assert"
         },
         {
-          "name": "match",
-          "line": 111,
+          "name": "ok",
+          "line": 109,
           "from": "",
           "fromId": null,
           "qualifier": "assert"
@@ -4063,196 +4180,196 @@
           "qualifier": "assert"
         },
         {
-          "name": "test",
-          "line": 115,
+          "name": "match",
+          "line": 113,
           "from": "",
           "fromId": null,
-          "qualifier": null
+          "qualifier": "assert"
         },
         {
-          "name": "createFakeFs",
+          "name": "test",
           "line": 116,
           "from": "",
           "fromId": null,
           "qualifier": null
         },
         {
-          "name": "host",
+          "name": "createFakeFs",
           "line": 117,
           "from": "",
           "fromId": null,
           "qualifier": null
         },
         {
-          "name": "handleSessionEvent",
+          "name": "host",
           "line": 118,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "handleSessionEvent",
+          "line": 119,
           "from": "",
           "fromId": null,
           "qualifier": "h.hooks"
         },
         {
           "name": "touch",
-          "line": 119,
+          "line": 120,
           "from": "",
           "fromId": null,
           "qualifier": "fs"
         },
         {
           "name": "handleSessionEvent",
-          "line": 120,
+          "line": 121,
           "from": "",
           "fromId": null,
           "qualifier": "h.hooks"
         },
         {
           "name": "equal",
-          "line": 121,
+          "line": 122,
           "from": "",
           "fromId": null,
           "qualifier": "assert"
         },
         {
           "name": "test",
-          "line": 124,
-          "from": "",
-          "fromId": null,
-          "qualifier": null
-        },
-        {
-          "name": "createFakeFs",
           "line": 125,
           "from": "",
           "fromId": null,
           "qualifier": null
         },
         {
-          "name": "host",
+          "name": "createFakeFs",
           "line": 126,
           "from": "",
           "fromId": null,
           "qualifier": null
         },
         {
-          "name": "handleSessionEvent",
+          "name": "host",
           "line": 127,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "handleSessionEvent",
+          "line": 128,
           "from": "",
           "fromId": null,
           "qualifier": "h.hooks"
         },
         {
           "name": "touch",
-          "line": 128,
+          "line": 129,
           "from": "",
           "fromId": null,
           "qualifier": "fs"
         },
         {
           "name": "handleSessionEvent",
-          "line": 129,
+          "line": 130,
           "from": "",
           "fromId": null,
           "qualifier": "h.hooks"
         },
         {
           "name": "equal",
-          "line": 130,
-          "from": "",
-          "fromId": null,
-          "qualifier": "assert"
-        },
-        {
-          "name": "match",
           "line": 131,
           "from": "",
           "fromId": null,
           "qualifier": "assert"
         },
         {
+          "name": "match",
+          "line": 132,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
           "name": "test",
-          "line": 134,
+          "line": 135,
           "from": "",
           "fromId": null,
           "qualifier": null
         },
         {
           "name": "equal",
-          "line": 135,
+          "line": 136,
           "from": "",
           "fromId": null,
           "qualifier": "assert"
         },
         {
           "name": "renderContext",
-          "line": 135,
+          "line": 136,
           "from": "",
           "fromId": null,
           "qualifier": null
         },
         {
           "name": "test",
-          "line": 137,
-          "from": "",
-          "fromId": null,
-          "qualifier": null
-        },
-        {
-          "name": "createFakeFs",
           "line": 138,
           "from": "",
           "fromId": null,
           "qualifier": null
         },
         {
-          "name": "host",
+          "name": "createFakeFs",
           "line": 139,
           "from": "",
           "fromId": null,
           "qualifier": null
         },
         {
-          "name": "handleSessionEvent",
+          "name": "host",
           "line": 140,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "handleSessionEvent",
+          "line": 141,
           "from": "",
           "fromId": null,
           "qualifier": "h.hooks"
         },
         {
           "name": "touch",
-          "line": 141,
+          "line": 142,
           "from": "",
           "fromId": null,
           "qualifier": "fs"
         },
         {
           "name": "handleSessionEvent",
-          "line": 142,
+          "line": 143,
           "from": "",
           "fromId": null,
           "qualifier": "h.hooks"
         },
         {
           "name": "equal",
-          "line": 144,
+          "line": 145,
           "from": "",
           "fromId": null,
           "qualifier": "assert"
         },
         {
           "name": "get",
-          "line": 145,
+          "line": 146,
           "from": "",
           "fromId": null,
           "qualifier": "h.ctx"
         },
         {
           "name": "deepEqual",
-          "line": 146,
-          "from": "",
-          "fromId": null,
-          "qualifier": "assert"
-        },
-        {
-          "name": "equal",
           "line": 147,
           "from": "",
           "fromId": null,
@@ -4266,18 +4383,242 @@
           "qualifier": "assert"
         },
         {
-          "name": "ok",
+          "name": "equal",
           "line": 149,
           "from": "",
           "fromId": null,
           "qualifier": "assert"
         },
         {
+          "name": "ok",
+          "line": 150,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
           "name": "String",
-          "line": 149,
+          "line": 150,
           "from": "",
           "fromId": null,
           "qualifier": null
+        },
+        {
+          "name": "test",
+          "line": 152,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "createFakeFs",
+          "line": 153,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "host",
+          "line": 154,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "handleSessionEvent",
+          "line": 155,
+          "from": "",
+          "fromId": null,
+          "qualifier": "h.hooks"
+        },
+        {
+          "name": "touch",
+          "line": 156,
+          "from": "",
+          "fromId": null,
+          "qualifier": "fs"
+        },
+        {
+          "name": "handleSessionEvent",
+          "line": 157,
+          "from": "",
+          "fromId": null,
+          "qualifier": "h.hooks"
+        },
+        {
+          "name": "equal",
+          "line": 158,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "handleSessionEvent",
+          "line": 162,
+          "from": "",
+          "fromId": null,
+          "qualifier": "h.hooks"
+        },
+        {
+          "name": "equal",
+          "line": 163,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "test",
+          "line": 166,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "createFakeFs",
+          "line": 167,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "host",
+          "line": 168,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "handleSessionEvent",
+          "line": 169,
+          "from": "",
+          "fromId": null,
+          "qualifier": "h.hooks"
+        },
+        {
+          "name": "touch",
+          "line": 170,
+          "from": "",
+          "fromId": null,
+          "qualifier": "fs"
+        },
+        {
+          "name": "handleSessionEvent",
+          "line": 171,
+          "from": "",
+          "fromId": null,
+          "qualifier": "h.hooks"
+        },
+        {
+          "name": "equal",
+          "line": 172,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "touch",
+          "line": 174,
+          "from": "",
+          "fromId": null,
+          "qualifier": "fs"
+        },
+        {
+          "name": "handleSessionEvent",
+          "line": 175,
+          "from": "",
+          "fromId": null,
+          "qualifier": "h.hooks"
+        },
+        {
+          "name": "equal",
+          "line": 176,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "handleSessionEvent",
+          "line": 179,
+          "from": "",
+          "fromId": null,
+          "qualifier": "h.hooks"
+        },
+        {
+          "name": "touch",
+          "line": 180,
+          "from": "",
+          "fromId": null,
+          "qualifier": "fs"
+        },
+        {
+          "name": "handleSessionEvent",
+          "line": 181,
+          "from": "",
+          "fromId": null,
+          "qualifier": "h.hooks"
+        },
+        {
+          "name": "equal",
+          "line": 182,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "test",
+          "line": 185,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "createFakeFs",
+          "line": 186,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "host",
+          "line": 187,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "handleSessionEvent",
+          "line": 188,
+          "from": "",
+          "fromId": null,
+          "qualifier": "h.hooks"
+        },
+        {
+          "name": "touch",
+          "line": 189,
+          "from": "",
+          "fromId": null,
+          "qualifier": "fs"
+        },
+        {
+          "name": "handleSessionEvent",
+          "line": 190,
+          "from": "",
+          "fromId": null,
+          "qualifier": "h.hooks"
+        },
+        {
+          "name": "ok",
+          "line": 191,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "startsWith",
+          "line": 191,
+          "from": "",
+          "fromId": null,
+          "qualifier": "h.inbox[0].content[0].text"
         }
       ],
       "diagnostic": {
@@ -5606,5 +5947,30 @@
     "generated",
     "playground",
     ".git"
-  ]
+  ],
+  "resolution": {
+    "configFiles": [
+      {
+        "path": "package.json",
+        "mtimeMs": 1796086879292.556
+      }
+    ],
+    "tsConfigs": [],
+    "packageExports": [
+      {
+        "dir": "",
+        "name": "@gjy1992/dsh-wd-snapshot",
+        "exports": {
+          ".": [
+            "src/index.js"
+          ],
+          "./package.json": [
+            "package.json"
+          ]
+        }
+      }
+    ],
+    "ohPackages": [],
+    "workspacePackages": []
+  }
 }
