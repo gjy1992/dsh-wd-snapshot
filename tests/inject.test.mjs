@@ -175,8 +175,13 @@ test('一轮之内只比对一次：同一轮里的多次 user/message 不会重
   await h.hooks.handleSessionEvent(h.session, { type: 'user/message', data: { content: [{ type: 'text', text: '继续' }] } });
   assert.equal(h.inbox.length, 1, '同一轮不得再注入');
 
-  // 下一轮结束、基线刷新后，闸门重新打开
+  // 同一轮里再来一次 turn/end（这个构建每步都会发），闸门不得被重开
   await h.hooks.handleSessionEvent(h.session, { type: 'turn/end', data: { turn: 2 } });
+  await h.hooks.handleSessionEvent(h.session, { type: 'user/message', data: { content: [{ type: 'text', text: '同一步又说话' }] } });
+  assert.equal(h.inbox.length, 1, 'turn/end 不得重开闸门');
+
+  // 真正的新回合：turn/start 才重开闸门
+  await h.hooks.handleSessionEvent(h.session, { type: 'turn/start', data: { turn: 3 } });
   fs.touch('c.txt', { mtimeMs: 7, size: 4 });
   await h.hooks.handleSessionEvent(h.session, { type: 'user/message', data: { content: [{ type: 'text', text: '新一轮' }] } });
   assert.equal(h.inbox.length, 2, '新的一轮应当重新注入');

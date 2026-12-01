@@ -100,12 +100,15 @@ export function createSnapshotHooks({ ctx, config, fs, homeDir, now = Date.now, 
     errors,
     /** 供测试与 index 复用的入口。 */
     handleSessionEvent(session, event) {
+      if (event?.type === 'turn/start') {
+        // 新回合开始：为本轮重新打开比对闸门。注意闸门不能挂在 turn/end 上——
+        // 这个构建里 turn/end 是「每个 step 结束」都会发的，挂在它上面等于每步重开一次。
+        comparedThisTurn = false;
+        return queue;
+      }
       if (event?.type === 'turn/end') {
-        // 整轮结束：记录基线，并为本轮重新打开比对闸门。
-        return enqueue(async () => {
-          await capture(session);
-          comparedThisTurn = false;
-        });
+        // 步骤/整轮结束：刷新基线（turn/end 粒度可能细到每步，刷新总是安全的）。
+        return enqueue(() => capture(session));
       }
       if (event?.type === 'user/message') {
         // 回声防护：插件自己注入的 notice 会以 user/message 事件回来，必须忽略。
