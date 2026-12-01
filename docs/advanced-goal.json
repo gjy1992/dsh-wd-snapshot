@@ -114,7 +114,7 @@
     {
       "id": "AC6",
       "weight": "must",
-      "statement": "插件以 dsh 插件形式可被 cordis 组合加载：存在 package.json（name=@rayfalling/dsh-wd-snapshot、type=module、dsh.bundle.patch 指向 ./cordis.patch.yml）与 cordis.patch.yml（insert 一行插件），加载后插件注册成功且不抛错。 产物证据：仓库根存在 package.json 与 cordis.patch.yml，且 smoke-load.mjs 用约定的最小 ctx 替身执行插件入口并通过",
+      "statement": "插件以 dsh 插件形式可被 cordis 组合加载：存在 package.json（name=@gjy1992/dsh-wd-snapshot、type=module、dsh.bundle.patch 指向 ./cordis.patch.yml）与 cordis.patch.yml（insert 一行插件），加载后插件注册成功且不抛错。 产物证据：仓库根存在 package.json 与 cordis.patch.yml，且 smoke-load.mjs 用约定的最小 ctx 替身执行插件入口并通过",
       "checks": [
         {
           "kind": "command",
@@ -127,7 +127,7 @@
           "check": "fileContains",
           "args": {
             "path": "package.json",
-            "text": "@rayfalling/dsh-wd-snapshot"
+            "text": "@gjy1992/dsh-wd-snapshot"
           },
           "evidence": "diff"
         },
