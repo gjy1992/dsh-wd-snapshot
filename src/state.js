@@ -5,7 +5,7 @@
  * 磁盘读回既有基线（而不是重建空基线）；cwd 变了视为换了一个工作目录，旧基线
  * 不再参与对比。
  *
- * @module @rayfalling/dsh-wd-snapshot/state
+ * @module @gjy1992/dsh-wd-snapshot/state
  */
 import { snapshotPath, readSnapshot, writeSnapshot } from './store.js';
 

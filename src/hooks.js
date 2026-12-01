@@ -6,7 +6,7 @@
  *  - `agent.inject(msg)` 把消息投进 next-step inbox 且**不唤醒驱动**——空闲时
  *    挂起，等下一次用户消息唤醒驱动后，在模型请求之前的 step 边界被取用。
  *
- * @module @rayfalling/dsh-wd-snapshot/hooks
+ * @module @gjy1992/dsh-wd-snapshot/hooks
  */
 import { randomUUID } from 'node:crypto';
 import { scanTree } from './scan.js';

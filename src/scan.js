@@ -8,7 +8,7 @@
  * 契约（AC4）：命中 `ignoreDirs` 的目录整棵剪掉；记录数达到 `maxFiles` 立刻停止
  * 并标记 `incomplete: true`（不排序后抽样，避免结果随采样策略漂移）。
  *
- * @module @rayfalling/dsh-wd-snapshot/scan
+ * @module @gjy1992/dsh-wd-snapshot/scan
  */
 
 const POSIX_SEP = /\\/g;

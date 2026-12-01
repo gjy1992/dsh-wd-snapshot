@@ -11,7 +11,7 @@
  *
  * 纯提示：不注册任何工具、不包裹任何工具调用。
  *
- * @module @rayfalling/dsh-wd-snapshot
+ * @module @gjy1992/dsh-wd-snapshot
  */
 import fs from 'node:fs/promises';
 import os from 'node:os';

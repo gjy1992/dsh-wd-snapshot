@@ -1,5 +1,5 @@
 {
-  "name": "@rayfalling/dsh-wd-snapshot",
+  "name": "@gjy1992/dsh-wd-snapshot",
   "version": "0.1.0",
   "description": "Record a working-directory file snapshot at every turn/end, and inject a context message on the next turn when files were changed outside the AI's view, so the model re-reads before overwriting.",
   "type": "module",

@@ -9,7 +9,7 @@
  * （没扫到的文件不是被删了），上次不完整则「新增」不可信。这两类在这种情况下
  * 整体放弃，并在 `suppressed` 里说明，绝不把缺失误报成删除。
  *
- * @module @rayfalling/dsh-wd-snapshot/diff
+ * @module @gjy1992/dsh-wd-snapshot/diff
  */
 
 const EMPTY = Object.freeze({});

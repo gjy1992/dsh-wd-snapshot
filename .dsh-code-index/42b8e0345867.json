@@ -1,7 +1,7 @@
 {
   "schemaVersion": 4,
   "root": "F:\\gitProject\\dsh-plugins\\dsh-wd-snapshot",
-  "generatedAt": 1796047762436,
+  "generatedAt": 1796086880019,
   "files": [
     {
       "path": "scripts/smoke-load.mjs",
@@ -248,7 +248,7 @@
     {
       "path": "src/config.js",
       "lang": "javascript",
-      "mtimeMs": 1796046513061.636,
+      "mtimeMs": 1796086879382.5415,
       "symbols": [
         {
           "name": "DEFAULT_IGNORE_DIRS",
@@ -404,7 +404,7 @@
     {
       "path": "src/diff.js",
       "lang": "javascript",
-      "mtimeMs": 1796046513061.7705,
+      "mtimeMs": 1796086879415.4453,
       "symbols": [
         {
           "name": "EMPTY",
@@ -562,7 +562,7 @@
     {
       "path": "src/hooks.js",
       "lang": "javascript",
-      "mtimeMs": 1796046513061.8547,
+      "mtimeMs": 1796086879446.7124,
       "symbols": [
         {
           "name": "createSnapshotHooks",
@@ -942,7 +942,7 @@
     {
       "path": "src/index.js",
       "lang": "javascript",
-      "mtimeMs": 1796047428841.2256,
+      "mtimeMs": 1796086879487.7925,
       "symbols": [
         {
           "name": "name",
@@ -1149,7 +1149,7 @@
     {
       "path": "src/render.js",
       "lang": "javascript",
-      "mtimeMs": 1796046513061.9944,
+      "mtimeMs": 1796086879521.2942,
       "symbols": [
         {
           "name": "section",
@@ -1328,7 +1328,7 @@
     {
       "path": "src/scan.js",
       "lang": "javascript",
-      "mtimeMs": 1796046513062.0789,
+      "mtimeMs": 1796086879554.7957,
       "symbols": [
         {
           "name": "POSIX_SEP",
@@ -1516,7 +1516,7 @@
     {
       "path": "src/state.js",
       "lang": "javascript",
-      "mtimeMs": 1796046513062.1372,
+      "mtimeMs": 1796086879587.6902,
       "symbols": [
         {
           "name": "createStateStore",
@@ -1669,7 +1669,7 @@
     {
       "path": "src/store.js",
       "lang": "javascript",
-      "mtimeMs": 1796046513062.1946,
+      "mtimeMs": 1796086879619.4736,
       "symbols": [
         {
           "name": "safeSessionFileName",

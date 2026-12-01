@@ -17,7 +17,7 @@ dsh 自带的 `edit` 有护栏，但很多文件是 python / js 脚本生成的�
 
 ```bash
 # 作为 profile bundle 接入（插件行由 cordis.patch.yml 插入）
-dsh plugin add @rayfalling/dsh-wd-snapshot
+dsh plugin add @gjy1992/dsh-wd-snapshot
 ```
 
 或者手工在 profile 的 `cordis.patch.yml` 里加一行：
@@ -25,7 +25,7 @@ dsh plugin add @rayfalling/dsh-wd-snapshot
 ```yaml
 - insert:
     - id: wd-snapshot
-      name: '@rayfalling/dsh-wd-snapshot'
+      name: '@gjy1992/dsh-wd-snapshot'
       config:
         maxPerGroup: 20
 ```

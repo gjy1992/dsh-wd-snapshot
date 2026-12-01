@@ -4,7 +4,7 @@
  * 契约（AC3）：逐条列出变更文件的相对路径，并给出「改动前必须重新读取」的明确
  * 指令；某组超过上限时用「等 N 个」计数。
  *
- * @module @rayfalling/dsh-wd-snapshot/render
+ * @module @gjy1992/dsh-wd-snapshot/render
  */
 
 /** 一组最多列多少条时也不整个吞掉路径：保留 shown，溢出写成「等 N 个」。 */

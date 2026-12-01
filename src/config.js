@@ -2,7 +2,7 @@
  * 配置解析。唯一真值来源是 cordis 组合里插件行的 `config:`，
  * 这里只负责合并默认值、做类型收敛，并把明显写错的输入转成可用值。
  *
- * @module @rayfalling/dsh-wd-snapshot/config
+ * @module @gjy1992/dsh-wd-snapshot/config
  */
 
 /** 默认忽略的目录名（按 basename 精确匹配，不区分大小写）。 */

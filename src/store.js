@@ -4,7 +4,7 @@
  * 契约（AC5）：按 sessionId 分文件，一个会话一份基线；读回磁盘上的既有快照而不是
  * 每次都重建空基线。写入用「临时文件 + rename」避免半截 JSON。
  *
- * @module @rayfalling/dsh-wd-snapshot/store
+ * @module @gjy1992/dsh-wd-snapshot/store
  */
 import path from 'node:path';
 
