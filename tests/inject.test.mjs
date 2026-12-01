@@ -175,16 +175,22 @@ test('一轮之内只比对一次：同一轮里的多次 user/message 不会重
   await h.hooks.handleSessionEvent(h.session, { type: 'user/message', data: { content: [{ type: 'text', text: '继续' }] } });
   assert.equal(h.inbox.length, 1, '同一轮不得再注入');
 
+  // 基线已在比对后推进：即使没有 turn/end，同一条 diff 也不会再报第二次
+  await h.hooks.handleSessionEvent(h.session, { type: 'turn/start', data: { turn: 2 } });
+  await h.hooks.handleSessionEvent(h.session, { type: 'user/message', data: { content: [{ type: 'text', text: '再说话' }] } });
+  // 第 3 步里被闸门挡下的 b.txt 变化，属于「下一轮才报告」——这一次应当报出来
+  assert.equal(h.inbox.length, 2, '上一轮被闸门挡下的变化应在新回合报告');
+
   // 同一轮里再来一次 turn/end（这个构建每步都会发），闸门不得被重开
   await h.hooks.handleSessionEvent(h.session, { type: 'turn/end', data: { turn: 2 } });
   await h.hooks.handleSessionEvent(h.session, { type: 'user/message', data: { content: [{ type: 'text', text: '同一步又说话' }] } });
-  assert.equal(h.inbox.length, 1, 'turn/end 不得重开闸门');
+  assert.equal(h.inbox.length, 2, 'turn/end 不得重开闸门');
 
-  // 真正的新回合：turn/start 才重开闸门
+  // 真正的新回合 + 新的变化
   await h.hooks.handleSessionEvent(h.session, { type: 'turn/start', data: { turn: 3 } });
   fs.touch('c.txt', { mtimeMs: 7, size: 4 });
   await h.hooks.handleSessionEvent(h.session, { type: 'user/message', data: { content: [{ type: 'text', text: '新一轮' }] } });
-  assert.equal(h.inbox.length, 2, '新的一轮应当重新注入');
+  assert.equal(h.inbox.length, 3, '新的一轮应当重新注入');
 });
 
 test('NOTICE_BANNER 出现在注入正文的首行', async () => {
@@ -194,4 +200,26 @@ test('NOTICE_BANNER 出现在注入正文的首行', async () => {
   fs.touch('a.txt', { mtimeMs: 3 });
   await h.hooks.handleSessionEvent(h.session, { type: 'user/message', data: { content: [{ type: 'text', text: 'hi' }] } });
   assert.ok(h.inbox[0].content[0].text.startsWith(NOTICE_BANNER));
+});
+test('框架注入的上下文（agent-instructions 等）不消耗本轮闸门、也不触发注入', async () => {
+  const fs = createFakeFs({ 'a.txt': { mtimeMs: 1, size: 1 } });
+  const h = host(fs);
+  await h.hooks.handleSessionEvent(h.session, { type: 'turn/end', data: { turn: 1 } });
+  fs.touch('a.txt', { mtimeMs: 9 });
+
+  // 先来一串框架上下文（真实日志里每轮 6~7 条）
+  for (const kind of ['agent-instructions', 'runtime-context', 'skill-catalog', 'effort-directive']) {
+    await h.hooks.handleSessionEvent(h.session, { type: 'user/message', data: {
+      content: [{ type: 'text', text: '<system-reminder>' + kind }],
+      source: { kind, form: 'notice' },
+    } });
+  }
+  assert.equal(h.inbox.length, 0, '框架上下文不得触发注入');
+
+  // 真正的人类消息仍然要能触发
+  await h.hooks.handleSessionEvent(h.session, { type: 'user/message', data: {
+    content: [{ type: 'text', text: '我回来了' }],
+    source: { kind: 'user' },
+  } });
+  assert.equal(h.inbox.length, 1, '人类消息必须触发一次注入，闸门不能被框架上下文吃掉');
 });

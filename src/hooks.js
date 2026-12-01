@@ -53,6 +53,18 @@ export function createSnapshotHooks({ ctx, config, fs, homeDir, now = Date.now, 
     return blocks.some(block => typeof block?.text === 'string' && block.text.startsWith(NOTICE_BANNER));
   }
 
+  /**
+   * 是否是真正的人类输入。框架注入的上下文都带 source.kind（且多为 form），
+   * 人类消息的 source 是 { kind: 'user' } 且没有 form。
+   * @param {object | undefined} message
+   * @returns {boolean}
+   */
+  function isHumanPrompt(message) {
+    const source = message?.source;
+    if (source === undefined) return true; // 裸消息（测试或老数据）
+    return source.kind === 'user' && source.form === undefined;
+  }
+
   function agentFor(sessionId) {
     const agents = typeof ctx.get === 'function' ? ctx.get('agents') : undefined;
     if (agents === undefined || typeof agents?.get !== 'function') return undefined;
@@ -67,10 +79,17 @@ export function createSnapshotHooks({ ctx, config, fs, homeDir, now = Date.now, 
   async function compareAndInject(session) {
     if (!config.injectContext) return;
     const cwd = cwdOf(session);
-    const baseline = await store.baselineFor(session.id, cwd);
-    if (baseline === undefined) return; // 首次运行：没有基线就没有「外部修改」可谈
     const current = await scan({ cwd, fs, ignoreDirs: config.ignoreDirs, maxFiles: config.maxFiles, now: now() });
+    const baseline = await store.baselineFor(session.id, cwd);
+    if (baseline === undefined) {
+      // 首次运行：没有基线就没有「外部修改」可谈，但仍要建立基线。
+      await store.save(session.id, current);
+      return;
+    }
     const diff = diffSnapshots(baseline, current, { maxPerGroup: config.maxPerGroup });
+    // 关键：比对完立刻把当前状态存成新基线。基线推进不依赖 turn/end——
+    // 那个事件的粒度（每步 / 仅中断）在不同构建里并不一致，靠它会让同一条 diff 反复报告。
+    await store.save(session.id, current);
     if (!diff.hasChanges) return;
     const agent = agentFor(session.id);
     if (agent === undefined || typeof agent.inject !== 'function') return;
@@ -113,6 +132,10 @@ export function createSnapshotHooks({ ctx, config, fs, homeDir, now = Date.now, 
       if (event?.type === 'user/message') {
         // 回声防护：插件自己注入的 notice 会以 user/message 事件回来，必须忽略。
         if (isOwnNotice(event?.data)) return queue;
+        // 框架自己也会往同一条通道里投上下文（agent-instructions / runtime-context /
+        // skill-catalog / effort-directive …），它们同样以 user/message 到达。只有真正
+        // 的人类输入才算「下一回合用户输入」，才允许消耗本轮的比对闸门。
+        if (!isHumanPrompt(event?.data)) return queue;
         // 一轮之内只比对一次：后续步骤里的 user 消息不再重复注入。
         if (comparedThisTurn) return queue;
         return enqueue(async () => {

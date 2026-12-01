@@ -1,7 +1,7 @@
 {
   "schemaVersion": 5,
   "root": "F:\\gitProject\\dsh-plugins\\dsh-wd-snapshot",
-  "generatedAt": 1796129439123,
+  "generatedAt": 1796129716587,
   "files": [
     {
       "path": "scripts/smoke-load.mjs",
@@ -562,13 +562,13 @@
     {
       "path": "src/hooks.js",
       "lang": "javascript",
-      "mtimeMs": 1796129438805.108,
+      "mtimeMs": 1796129682421.2463,
       "symbols": [
         {
           "name": "createSnapshotHooks",
           "kind": "function",
           "line": 27,
-          "endLine": 126,
+          "endLine": 149,
           "exported": true,
           "signature": "createSnapshotHooks({ ctx, config, fs, homeDir, now = Date.now, scan = scanTr...",
           "file": "src/hooks.js",
@@ -595,10 +595,28 @@
           "ordinal": 1
         },
         {
+          "name": "isHumanPrompt",
+          "kind": "function",
+          "line": 62,
+          "endLine": 66,
+          "exported": false,
+          "signature": "isHumanPrompt(message)",
+          "file": "src/hooks.js",
+          "id": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/function:isHumanPrompt@1",
+          "scope": [
+            {
+              "kind": "function",
+              "name": "createSnapshotHooks",
+              "ordinal": 1
+            }
+          ],
+          "ordinal": 1
+        },
+        {
           "name": "agentFor",
           "kind": "function",
-          "line": 56,
-          "endLine": 60,
+          "line": 68,
+          "endLine": 72,
           "exported": false,
           "signature": "agentFor(sessionId)",
           "file": "src/hooks.js",
@@ -615,8 +633,8 @@
         {
           "name": "capture",
           "kind": "function",
-          "line": 62,
-          "endLine": 65,
+          "line": 74,
+          "endLine": 77,
           "exported": false,
           "signature": "capture(session)",
           "file": "src/hooks.js",
@@ -633,8 +651,8 @@
         {
           "name": "compareAndInject",
           "kind": "function",
-          "line": 67,
-          "endLine": 88,
+          "line": 79,
+          "endLine": 107,
           "exported": false,
           "signature": "compareAndInject(session)",
           "file": "src/hooks.js",
@@ -651,8 +669,8 @@
         {
           "name": "enqueue",
           "kind": "function",
-          "line": 90,
-          "endLine": 95,
+          "line": 109,
+          "endLine": 114,
           "exported": false,
           "signature": "enqueue(task)",
           "file": "src/hooks.js",
@@ -669,8 +687,8 @@
         {
           "name": "handleSessionEvent",
           "kind": "method",
-          "line": 102,
-          "endLine": 124,
+          "line": 121,
+          "endLine": 147,
           "exported": false,
           "signature": "handleSessionEvent(session, event)",
           "file": "src/hooks.js",
@@ -816,175 +834,196 @@
         },
         {
           "name": "get",
-          "line": 57,
+          "line": 69,
           "from": "agentFor",
           "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/function:agentFor@1",
           "qualifier": "ctx"
         },
         {
           "name": "get",
-          "line": 59,
+          "line": 71,
           "from": "agentFor",
           "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/function:agentFor@1",
           "qualifier": "agents"
         },
         {
           "name": "cwdOf",
-          "line": 63,
+          "line": 75,
           "from": "capture",
           "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/function:capture@1",
           "qualifier": null
         },
         {
           "name": "now",
-          "line": 63,
+          "line": 75,
           "from": "capture",
           "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/function:capture@1",
           "qualifier": null
         },
         {
           "name": "scan",
-          "line": 63,
+          "line": 75,
           "from": "capture",
           "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/function:capture@1",
           "qualifier": null
         },
         {
           "name": "save",
-          "line": 64,
+          "line": 76,
           "from": "capture",
           "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/function:capture@1",
           "qualifier": "store"
         },
         {
           "name": "cwdOf",
-          "line": 69,
+          "line": 81,
           "from": "compareAndInject",
           "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/function:compareAndInject@1",
           "qualifier": null
         },
         {
-          "name": "baselineFor",
-          "line": 70,
-          "from": "compareAndInject",
-          "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/function:compareAndInject@1",
-          "qualifier": "store"
-        },
-        {
           "name": "now",
-          "line": 72,
+          "line": 82,
           "from": "compareAndInject",
           "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/function:compareAndInject@1",
           "qualifier": null
         },
         {
           "name": "scan",
-          "line": 72,
+          "line": 82,
           "from": "compareAndInject",
           "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/function:compareAndInject@1",
           "qualifier": null
+        },
+        {
+          "name": "baselineFor",
+          "line": 83,
+          "from": "compareAndInject",
+          "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/function:compareAndInject@1",
+          "qualifier": "store"
+        },
+        {
+          "name": "save",
+          "line": 86,
+          "from": "compareAndInject",
+          "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/function:compareAndInject@1",
+          "qualifier": "store"
         },
         {
           "name": "diffSnapshots",
-          "line": 73,
+          "line": 89,
           "from": "compareAndInject",
           "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/function:compareAndInject@1",
           "qualifier": null
         },
         {
+          "name": "save",
+          "line": 92,
+          "from": "compareAndInject",
+          "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/function:compareAndInject@1",
+          "qualifier": "store"
+        },
+        {
           "name": "agentFor",
-          "line": 75,
+          "line": 94,
           "from": "compareAndInject",
           "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/function:compareAndInject@1",
           "qualifier": null
         },
         {
           "name": "renderContext",
-          "line": 77,
+          "line": 96,
           "from": "compareAndInject",
           "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/function:compareAndInject@1",
           "qualifier": null
         },
         {
           "name": "randomUUID",
-          "line": 79,
+          "line": 98,
           "from": "compareAndInject",
           "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/function:compareAndInject@1",
           "qualifier": null
         },
         {
           "name": "summarize",
-          "line": 84,
+          "line": 103,
           "from": "compareAndInject",
           "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/function:compareAndInject@1",
           "qualifier": null
         },
         {
           "name": "inject",
-          "line": 86,
+          "line": 105,
           "from": "compareAndInject",
           "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/function:compareAndInject@1",
           "qualifier": "agent"
         },
         {
           "name": "push",
-          "line": 87,
+          "line": 106,
           "from": "compareAndInject",
           "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/function:compareAndInject@1",
           "qualifier": "injected"
         },
         {
           "name": "catch",
-          "line": 91,
+          "line": 110,
           "from": "enqueue",
           "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/function:enqueue@1",
           "qualifier": "queue.then(task)"
         },
         {
           "name": "then",
-          "line": 91,
+          "line": 110,
           "from": "enqueue",
           "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/function:enqueue@1",
           "qualifier": "queue"
         },
         {
           "name": "push",
-          "line": 92,
+          "line": 111,
           "from": "",
           "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/function:enqueue@1",
           "qualifier": "errors"
         },
         {
           "name": "capture",
-          "line": 111,
+          "line": 130,
           "from": "",
           "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/method:handleSessionEvent@1",
           "qualifier": null
         },
         {
           "name": "enqueue",
-          "line": 111,
+          "line": 130,
           "from": "handleSessionEvent",
           "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/method:handleSessionEvent@1",
           "qualifier": null
         },
         {
           "name": "isOwnNotice",
-          "line": 115,
+          "line": 134,
+          "from": "handleSessionEvent",
+          "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/method:handleSessionEvent@1",
+          "qualifier": null
+        },
+        {
+          "name": "isHumanPrompt",
+          "line": 138,
           "from": "handleSessionEvent",
           "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/method:handleSessionEvent@1",
           "qualifier": null
         },
         {
           "name": "enqueue",
-          "line": 118,
+          "line": 141,
           "from": "handleSessionEvent",
           "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/method:handleSessionEvent@1",
           "qualifier": null
         },
         {
           "name": "compareAndInject",
-          "line": 120,
+          "line": 143,
           "from": "",
           "fromId": "sym:v1:src%2Fhooks.js#function:createSnapshotHooks@1/method:handleSessionEvent@1",
           "qualifier": null
@@ -3538,7 +3577,7 @@
     {
       "path": "tests/inject.test.mjs",
       "lang": "javascript",
-      "mtimeMs": 1796129438870.71,
+      "mtimeMs": 1796129716364.89,
       "symbols": [
         {
           "name": "HOME",
@@ -4552,24 +4591,17 @@
         },
         {
           "name": "equal",
-          "line": 181,
+          "line": 182,
           "from": "",
           "fromId": null,
           "qualifier": "assert"
         },
         {
           "name": "handleSessionEvent",
-          "line": 184,
-          "from": "",
-          "fromId": null,
-          "qualifier": "h.hooks"
-        },
-        {
-          "name": "touch",
           "line": 185,
           "from": "",
           "fromId": null,
-          "qualifier": "fs"
+          "qualifier": "h.hooks"
         },
         {
           "name": "handleSessionEvent",
@@ -4586,60 +4618,151 @@
           "qualifier": "assert"
         },
         {
-          "name": "test",
-          "line": 190,
-          "from": "",
-          "fromId": null,
-          "qualifier": null
-        },
-        {
-          "name": "createFakeFs",
-          "line": 191,
-          "from": "",
-          "fromId": null,
-          "qualifier": null
-        },
-        {
-          "name": "host",
-          "line": 192,
-          "from": "",
-          "fromId": null,
-          "qualifier": null
-        },
-        {
           "name": "handleSessionEvent",
-          "line": 193,
+          "line": 190,
           "from": "",
           "fromId": null,
           "qualifier": "h.hooks"
         },
         {
           "name": "touch",
-          "line": 194,
+          "line": 191,
           "from": "",
           "fromId": null,
           "qualifier": "fs"
         },
         {
           "name": "handleSessionEvent",
-          "line": 195,
+          "line": 192,
+          "from": "",
+          "fromId": null,
+          "qualifier": "h.hooks"
+        },
+        {
+          "name": "equal",
+          "line": 193,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "test",
+          "line": 196,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "createFakeFs",
+          "line": 197,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "host",
+          "line": 198,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "handleSessionEvent",
+          "line": 199,
+          "from": "",
+          "fromId": null,
+          "qualifier": "h.hooks"
+        },
+        {
+          "name": "touch",
+          "line": 200,
+          "from": "",
+          "fromId": null,
+          "qualifier": "fs"
+        },
+        {
+          "name": "handleSessionEvent",
+          "line": 201,
           "from": "",
           "fromId": null,
           "qualifier": "h.hooks"
         },
         {
           "name": "ok",
-          "line": 196,
+          "line": 202,
           "from": "",
           "fromId": null,
           "qualifier": "assert"
         },
         {
           "name": "startsWith",
-          "line": 196,
+          "line": 202,
           "from": "",
           "fromId": null,
           "qualifier": "h.inbox[0].content[0].text"
+        },
+        {
+          "name": "test",
+          "line": 204,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "createFakeFs",
+          "line": 205,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "host",
+          "line": 206,
+          "from": "",
+          "fromId": null,
+          "qualifier": null
+        },
+        {
+          "name": "handleSessionEvent",
+          "line": 207,
+          "from": "",
+          "fromId": null,
+          "qualifier": "h.hooks"
+        },
+        {
+          "name": "touch",
+          "line": 208,
+          "from": "",
+          "fromId": null,
+          "qualifier": "fs"
+        },
+        {
+          "name": "handleSessionEvent",
+          "line": 212,
+          "from": "",
+          "fromId": null,
+          "qualifier": "h.hooks"
+        },
+        {
+          "name": "equal",
+          "line": 217,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
+        },
+        {
+          "name": "handleSessionEvent",
+          "line": 220,
+          "from": "",
+          "fromId": null,
+          "qualifier": "h.hooks"
+        },
+        {
+          "name": "equal",
+          "line": 224,
+          "from": "",
+          "fromId": null,
+          "qualifier": "assert"
         }
       ],
       "diagnostic": {
