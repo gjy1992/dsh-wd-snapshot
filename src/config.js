@@ -26,6 +26,8 @@ export const CONFIG_DEFAULTS = Object.freeze({
   enabled: true,
   /** 扫描时整棵剪掉的目录名。 */
   ignoreDirs: DEFAULT_IGNORE_DIRS,
+  /** 以 . 开头的目录一律忽略（.git/.vscode/.codegraph/.dsh-code-index…）。 */
+  ignoreDotDirs: true,
   /** 单份快照最多记录的路径数，超出即截断并标记 incomplete。 */
   maxFiles: 20000,
   /** 注入文本里每组最多列出的条数。 */
@@ -54,6 +56,7 @@ export function resolveConfig(config) {
   return {
     enabled: raw.enabled !== false,
     ignoreDirs,
+    ignoreDotDirs: raw.ignoreDotDirs !== false,
     maxFiles: positiveInt(raw.maxFiles, CONFIG_DEFAULTS.maxFiles),
     maxPerGroup: positiveInt(raw.maxPerGroup, CONFIG_DEFAULTS.maxPerGroup),
     storageDir: typeof raw.storageDir === 'string' && raw.storageDir.trim() !== ''

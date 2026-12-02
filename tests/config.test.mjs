@@ -64,3 +64,24 @@ test('dsh 内部工具目录 .dsh-code-index 默认不进快照', async () => {
   const snap = await scanTree({ cwd: '/work', fs, ignoreDirs: config.ignoreDirs, maxFiles: config.maxFiles });
   assert.deepEqual(Object.keys(snap.files), ['keep.txt']);
 });
+test('以 . 开头的目录默认全部忽略（.vscode / .codegraph / .dsh-code-index 等）', async () => {
+  const fs = createFakeFs({
+    'keep.txt': { size: 1 },
+    '.vscode/settings.json': { size: 2 },
+    '.codegraph/graph.bin': { size: 3 },
+    '.dsh-code-index/x.json': { size: 4 },
+    '.github/workflows/ci.yml': { size: 5 },
+    'src/ok.js': { size: 1 },
+  });
+  const config = resolveConfig(undefined);
+  const snap = await scanTree({ cwd: '/work', fs, ignoreDirs: config.ignoreDirs, ignoreDotDirs: config.ignoreDotDirs, maxFiles: config.maxFiles });
+  assert.deepEqual(Object.keys(snap.files).sort(), ['keep.txt', 'src/ok.js']);
+});
+
+test('ignoreDotDirs: false 时点目录会被扫描', async () => {
+  const fs = createFakeFs({ 'keep.txt': { size: 1 }, '.vscode/settings.json': { size: 2 } });
+  const config = resolveConfig({ ignoreDotDirs: false });
+  assert.equal(config.ignoreDotDirs, false);
+  const snap = await scanTree({ cwd: '/work', fs, ignoreDirs: config.ignoreDirs, ignoreDotDirs: config.ignoreDotDirs, maxFiles: config.maxFiles });
+  assert.deepEqual(Object.keys(snap.files).sort(), ['.vscode/settings.json', 'keep.txt']);
+});

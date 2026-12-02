@@ -9,6 +9,9 @@
       name: '@gjy1992/dsh-wd-snapshot'
       config:
         enabled: true
+        # Directories whose name starts with a dot (.git/.vscode/.codegraph/
+        # .dsh-code-index/…) are skipped wholesale. Set false to scan them.
+        ignoreDotDirs: true
         # Directory names never entered while scanning (matched on basename).
         ignoreDirs: ['.git', 'node_modules', 'dist', 'build', '.venv', 'venv', '__pycache__', '.next', '.cache', '.dsh', '.dsh-code-index']
         # Path entries recorded per snapshot. Above this the snapshot is

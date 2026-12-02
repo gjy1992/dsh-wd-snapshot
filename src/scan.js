@@ -18,7 +18,15 @@ export function toPosix(p) {
   return p.replace(POSIX_SEP, '/');
 }
 
-export function isIgnoredDir(name, ignoreDirs) {
+/**
+ * 该目录名是否应当跳过：显式清单命中，或（默认开启时）以 . 开头。
+ * @param {string} name
+ * @param {readonly string[]} ignoreDirs
+ * @param {boolean} [ignoreDotDirs]
+ * @returns {boolean}
+ */
+export function isIgnoredDir(name, ignoreDirs, ignoreDotDirs = true) {
+  if (ignoreDotDirs && name.startsWith('.')) return true;
   const lowered = name.toLowerCase();
   return ignoreDirs.some(entry => entry.toLowerCase() === lowered);
 }
@@ -29,11 +37,12 @@ export function isIgnoredDir(name, ignoreDirs) {
  * @param {string} options.cwd - 绝对工作目录。
  * @param {object} options.fs - 需要 `readdir(path, {withFileTypes:true})` 与 `lstat(path)`。
  * @param {readonly string[]} options.ignoreDirs - 剪枝目录名。
+ * @param {boolean} [options.ignoreDotDirs] - 是否忽略以 . 开头的目录。
  * @param {number} options.maxFiles - 记录上限。
  * @param {number} [options.now] - 采集时间戳。
  * @returns {Promise<{cwd: string, capturedAt: number, incomplete: boolean, files: Record<string, {mtimeMs: number, size: number}>}>}
  */
-export async function scanTree({ cwd, fs, ignoreDirs, maxFiles, now = Date.now() }) {
+export async function scanTree({ cwd, fs, ignoreDirs, ignoreDotDirs = true, maxFiles, now = Date.now() }) {
   /** @type {Record<string, {mtimeMs: number, size: number}>} */
   const files = {};
   let count = 0;
@@ -54,7 +63,7 @@ export async function scanTree({ cwd, fs, ignoreDirs, maxFiles, now = Date.now()
       if (incomplete) return;
       const rel = relDir === '' ? entry.name : relDir + '/' + entry.name;
       if (entry.isDirectory()) {
-        if (isIgnoredDir(entry.name, ignoreDirs)) continue;
+        if (isIgnoredDir(entry.name, ignoreDirs, ignoreDotDirs)) continue;
         await walk(absDir + '/' + entry.name, rel);
         continue;
       }

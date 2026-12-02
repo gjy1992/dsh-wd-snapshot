@@ -49,7 +49,8 @@ dsh plugin add @gjy1992/dsh-wd-snapshot
 | 选项 | 默认值 | 说明 |
 | --- | --- | --- |
 | `enabled` | `true` | 关掉后插件仍加载但完全惰性。 |
-| `ignoreDirs` | `.git`, `node_modules`, `dist`, `build`, `.venv`, `venv`, `__pycache__`, `.next`, `.cache`, `.dsh` | 按目录名精确匹配（忽略大小写），命中即整棵剪掉。 |
+| `ignoreDotDirs` | `true` | 以 `.` 开头的目录一律跳过（`.git`、`.vscode`、`.codegraph`、`.dsh-code-index` 等）；设 `false` 则一并扫描。 |
+| `ignoreDirs` | `.git`, `node_modules`, `dist`, `build`, `.venv`, `venv`, `__pycache__`, `.next`, `.cache`, `.dsh`, `.dsh-code-index` | 按目录名精确匹配（忽略大小写），命中即整棵剪掉；非点目录靠它覆盖。 |
 | `maxFiles` | `20000` | 单份快照记录的路径数上限；超出立刻停止采集并标记 `incomplete`。 |
 | `maxPerGroup` | `20` | 注入正文里每组最多列出的条数，其余写成「等 N 个」。 |
 | `storageDir` | `storages/wd-snapshot` | 每会话基线的目录；相对路径落在 `$DSH_HOME` 下，也接受绝对路径。 |

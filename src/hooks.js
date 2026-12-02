@@ -55,7 +55,7 @@ export function createSnapshotHooks({ ctx, config, fs, homeDir, now = Date.now, 
   }
 
   async function capture(session) {
-    const snapshot = await scan({ cwd: cwdOf(session), fs, ignoreDirs: config.ignoreDirs, maxFiles: config.maxFiles, now: now() });
+    const snapshot = await scan({ cwd: cwdOf(session), fs, ignoreDirs: config.ignoreDirs, ignoreDotDirs: config.ignoreDotDirs, maxFiles: config.maxFiles, now: now() });
     await store.save(session.id, snapshot);
   }
 
@@ -65,10 +65,10 @@ export function createSnapshotHooks({ ctx, config, fs, homeDir, now = Date.now, 
     const baseline = await store.baselineFor(session.id, cwd);
     if (baseline === undefined) {
       // 首次运行：没有基线就没有「外部修改」可谈，只建立基线。
-      await store.save(session.id, await scan({ cwd, fs, ignoreDirs: config.ignoreDirs, maxFiles: config.maxFiles, now: now() }));
+      await store.save(session.id, await scan({ cwd, fs, ignoreDirs: config.ignoreDirs, ignoreDotDirs: config.ignoreDotDirs, maxFiles: config.maxFiles, now: now() }));
       return;
     }
-    const current = await scan({ cwd, fs, ignoreDirs: config.ignoreDirs, maxFiles: config.maxFiles, now: now() });
+    const current = await scan({ cwd, fs, ignoreDirs: config.ignoreDirs, ignoreDotDirs: config.ignoreDotDirs, maxFiles: config.maxFiles, now: now() });
     const diff = diffSnapshots(baseline, current, { maxPerGroup: config.maxPerGroup });
     if (!diff.hasChanges) return;
     const agent = agentFor(session.id);
