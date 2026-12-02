@@ -49,7 +49,9 @@ test('配置归一化：非法值回落到默认值', () => {
   const config = resolveConfig({ maxFiles: 'oops', maxPerGroup: -3, ignoreDirs: [], storageDir: '   ', injectContext: false });
   assert.equal(config.maxFiles, CONFIG_DEFAULTS.maxFiles);
   assert.equal(config.maxPerGroup, CONFIG_DEFAULTS.maxPerGroup);
-  assert.deepEqual(config.ignoreDirs, CONFIG_DEFAULTS.ignoreDirs);
+  // 显式给空数组 = 用户要求「什么都不忽略」，这是有效意图，不应被回落覆盖
+  assert.deepEqual(config.ignoreDirs, []);
+
   assert.equal(config.storageDir, CONFIG_DEFAULTS.storageDir);
   assert.equal(config.injectContext, false);
   assert.equal(config.enabled, true);
@@ -64,7 +66,7 @@ test('dsh 内部工具目录 .dsh-code-index 默认不进快照', async () => {
   const snap = await scanTree({ cwd: '/work', fs, ignoreDirs: config.ignoreDirs, maxFiles: config.maxFiles });
   assert.deepEqual(Object.keys(snap.files), ['keep.txt']);
 });
-test('以 . 开头的目录默认全部忽略（.vscode / .codegraph / .dsh-code-index 等）', async () => {
+test('默认规则 .* 让所有点目录整棵跳过（.vscode / .codegraph / .dsh-code-index / .github）', async () => {
   const fs = createFakeFs({
     'keep.txt': { size: 1 },
     '.vscode/settings.json': { size: 2 },
@@ -74,14 +76,30 @@ test('以 . 开头的目录默认全部忽略（.vscode / .codegraph / .dsh-code
     'src/ok.js': { size: 1 },
   });
   const config = resolveConfig(undefined);
-  const snap = await scanTree({ cwd: '/work', fs, ignoreDirs: config.ignoreDirs, ignoreDotDirs: config.ignoreDotDirs, maxFiles: config.maxFiles });
+  const snap = await scanTree({ cwd: '/work', fs, ignoreDirs: config.ignoreDirs, maxFiles: config.maxFiles });
   assert.deepEqual(Object.keys(snap.files).sort(), ['keep.txt', 'src/ok.js']);
 });
 
-test('ignoreDotDirs: false 时点目录会被扫描', async () => {
-  const fs = createFakeFs({ 'keep.txt': { size: 1 }, '.vscode/settings.json': { size: 2 } });
-  const config = resolveConfig({ ignoreDotDirs: false });
-  assert.equal(config.ignoreDotDirs, false);
-  const snap = await scanTree({ cwd: '/work', fs, ignoreDirs: config.ignoreDirs, ignoreDotDirs: config.ignoreDotDirs, maxFiles: config.maxFiles });
-  assert.deepEqual(Object.keys(snap.files).sort(), ['.vscode/settings.json', 'keep.txt']);
+test('用户可以从 ignoreDirs 里去掉 .* 并只忽略指定点目录', async () => {
+  const fs = createFakeFs({
+    'keep.txt': { size: 1 },
+    '.vscode/settings.json': { size: 2 },
+    '.codegraph/graph.bin': { size: 3 },
+  });
+  const config = resolveConfig({ ignoreDirs: ['.vscode', 'node_modules'] });
+  const snap = await scanTree({ cwd: '/work', fs, ignoreDirs: config.ignoreDirs, maxFiles: config.maxFiles });
+  assert.deepEqual(Object.keys(snap.files).sort(), ['.codegraph/graph.bin', 'keep.txt']);
+});
+
+test('glob 规则：* 与 ? 生效，且非通配符按精确名匹配', async () => {
+  const fs = createFakeFs({
+    'keep.txt': { size: 1 },
+    'test-1/x.js': { size: 2 },
+    'test-build/y.js': { size: 3 },
+    'testfile/z.js': { size: 4 },
+    'tmp1/w.js': { size: 5 },
+  });
+  const config = resolveConfig({ ignoreDirs: ['test-*', 'tmp?'] });
+  const snap = await scanTree({ cwd: '/work', fs, ignoreDirs: config.ignoreDirs, maxFiles: config.maxFiles });
+  assert.deepEqual(Object.keys(snap.files).sort(), ['keep.txt', 'testfile/z.js']);
 });

@@ -9,11 +9,10 @@
       name: '@gjy1992/dsh-wd-snapshot'
       config:
         enabled: true
-        # Directories whose name starts with a dot (.git/.vscode/.codegraph/
-        # .dsh-code-index/…) are skipped wholesale. Set false to scan them.
-        ignoreDotDirs: true
-        # Directory names never entered while scanning (matched on basename).
-        ignoreDirs: ['.git', 'node_modules', 'dist', 'build', '.venv', 'venv', '__pycache__', '.next', '.cache', '.dsh', '.dsh-code-index']
+        # Directory rules, matched on basename. A plain name matches exactly
+        # (case-insensitive); '*' and '?' work as globs, so '.*' skips every
+        # dot-directory (.git/.vscode/.codegraph/.dsh-code-index/…).
+        ignoreDirs: ['.*', '.git', 'node_modules', 'dist', 'build', '.venv', 'venv', '__pycache__', '.next', '.cache', '.dsh', '.dsh-code-index']
         # Path entries recorded per snapshot. Above this the snapshot is
         # truncated and marked incomplete.
         maxFiles: 20000
