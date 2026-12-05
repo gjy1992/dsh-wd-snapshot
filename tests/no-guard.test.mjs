@@ -39,7 +39,8 @@ test('加载后没有触及 tools 注册表，也没有挂钩任何工具', () =
   apply(ctx, undefined);
   const toolCalls = touched.filter(entry => entry.startsWith('tools.'));
   assert.deepEqual(toolCalls, [], '插件不得访问 ctx.tools');
-  assert.ok(touched.includes('on:session/event'), '只允许订阅 session/event');
+  assert.ok(touched.includes('on:session/event'), 'turn/end 走 session/event');
+  assert.ok(touched.includes('on:agent/pre-step'), '注入只走 agent/pre-step 瀑布');
 });
 
 test('源码里没有工具拦截调用', async () => {
